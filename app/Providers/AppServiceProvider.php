@@ -12,7 +12,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // File-only deployments can retain a route cache from an earlier release.
+        $cache = $this->app->getCachedRoutesPath();
+        if (is_file($cache)) {
+            $cachedAt = filemtime($cache);
+            foreach (['web', 'auth', 'discovery'] as $file) {
+                if (filemtime(base_path("routes/{$file}.php")) > $cachedAt) {
+                    $this->app->instance('routes.cached', false);
+                    break;
+                }
+            }
+        }
     }
 
     /**
