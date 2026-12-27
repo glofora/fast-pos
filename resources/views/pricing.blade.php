@@ -28,12 +28,12 @@
         <h2>Cloud hosting with Glofora</h2>
         <p>Tell us what you sell, how many checkout counters you use and what a busy day looks like at your checkout. Whether you run a single counter or manage several locations, we’ll help you choose a cloud hosting plan that fits your store.</p>
         <p>Our team will help you set up FastPOS in the cloud so you can start using it from your browser without managing a server yourself. As you add products, bring on more staff or open another location, we can review your plan with you and add storage when you need it.</p>
-        <a href="{{ App\Support\FastPosInfo::LINKS['Contact'] }}">Talk to us about your store</a>
+        <a href="{{ App\Support\FastPosInfo::LINKS['Contact'] }}" target="_blank" rel="noopener noreferrer">Talk to us about your store</a>
     </section>
     <section>
         <h2>Self-host for free</h2>
         <p>FastPOS is open source and free to use on your own server. You manage the hosting, updates and backups.</p>
-        <a href="{{ App\Support\FastPosInfo::SETUP }}">Read the self-hosting guide on GitHub</a>
+        <a href="{{ App\Support\FastPosInfo::SETUP }}" target="_blank" rel="noopener noreferrer">Read the self-hosting guide on GitHub</a>
     </section>
     <x-public-links />
 </main>

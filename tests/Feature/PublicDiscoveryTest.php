@@ -6,6 +6,25 @@ use Tests\TestCase;
 
 class PublicDiscoveryTest extends TestCase
 {
+    public function test_external_web_links_open_in_a_separate_tab(): void
+    {
+        foreach (['/login', '/pricing', '/docs'] as $path) {
+            $html = $this->get($path)->assertOk()->getContent();
+            preg_match_all('/<a\s[^>]*href="([^"]+)"[^>]*>/', $html, $links, PREG_SET_ORDER);
+            $this->assertNotEmpty($links);
+            foreach ($links as [$tag, $href]) {
+                $host = parse_url($href, PHP_URL_HOST);
+                if ($host && $host !== parse_url(url('/'), PHP_URL_HOST)) {
+                    $this->assertStringContainsString('target="_blank"', $tag);
+                    $this->assertStringContainsString('noopener', $tag);
+                    $this->assertStringContainsString('noreferrer', $tag);
+                } else {
+                    $this->assertStringNotContainsString('target="_blank"', $tag);
+                }
+            }
+        }
+    }
+
     public function test_sitemap_only_lists_public_pages_with_headings_and_metadata(): void
     {
         $this->get('/robots.txt')->assertOk()->assertSee('Sitemap: '.url('/sitemap.xml'))

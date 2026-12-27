@@ -4,6 +4,7 @@ use App\Http\Controllers\PublicMcpController;
 use App\Support\FastPosInfo;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
+use League\CommonMark\Extension\ExternalLink\ExternalLinkExtension;
 use League\CommonMark\Extension\HeadingPermalink\HeadingPermalinkExtension;
 
 Route::view('/pricing', 'pricing')->name('pricing');
@@ -18,7 +19,8 @@ Route::get('/docs', function () {
         'html_input' => 'strip',
         'allow_unsafe_links' => false,
         'heading_permalink' => ['insert' => 'none', 'apply_id_to_heading' => true, 'id_prefix' => ''],
-    ], [new HeadingPermalinkExtension]);
+        'external_link' => ['internal_hosts' => [request()->getHost()], 'open_in_new_window' => true],
+    ], [new HeadingPermalinkExtension, new ExternalLinkExtension]);
 
     return view('docs', ['guide' => str_replace('<img ', '<img loading="lazy" decoding="async" ', $guide)]);
 })->name('docs');
