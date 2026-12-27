@@ -3,8 +3,29 @@
 use App\Http\Controllers\PublicMcpController;
 use App\Support\FastPosInfo;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
+use League\CommonMark\Extension\HeadingPermalink\HeadingPermalinkExtension;
 
 Route::view('/pricing', 'pricing')->name('pricing');
+
+Route::get('/docs', function () {
+    $source = str_replace(
+        ['](images/', '](../README.md#'],
+        [']('.url('/docs/images').'/', '](https://github.com/glofora/fast-pos#'],
+        file_get_contents(base_path('docs/user-guide.md'))
+    );
+    $guide = Str::markdown($source, [
+        'html_input' => 'strip',
+        'allow_unsafe_links' => false,
+        'heading_permalink' => ['insert' => 'none', 'apply_id_to_heading' => true, 'id_prefix' => ''],
+    ], [new HeadingPermalinkExtension]);
+
+    return view('docs', ['guide' => str_replace('<img ', '<img loading="lazy" decoding="async" ', $guide)]);
+})->name('docs');
+
+Route::get('/docs/images/{image}.png', function (string $image) {
+    return response()->file(base_path("docs/images/{$image}.png"))->setPublic()->setMaxAge(86400);
+})->whereIn('image', ['dashboard', 'inventory', 'terminal', 'payment', 'sales']);
 
 Route::get('/robots.txt', function () {
     $policy = [
@@ -34,7 +55,7 @@ Route::get('/sitemap.xml', function () {
     $xml->openMemory();
     $xml->startDocument('1.0', 'UTF-8');
     $xml->startElementNS(null, 'urlset', 'http://www.sitemaps.org/schemas/sitemap/0.9');
-    foreach (['/', '/register-store', '/pricing'] as $path) {
+    foreach (['/', '/register-store', '/pricing', '/docs'] as $path) {
         $xml->startElement('url');
         $xml->writeElement('loc', url($path));
         $xml->endElement();

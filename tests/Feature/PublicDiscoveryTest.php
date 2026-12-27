@@ -12,7 +12,7 @@ class PublicDiscoveryTest extends TestCase
             ->assertSee('Content-Signal: search=yes, ai-train=no')->assertSee('Disallow: /receipt/');
         $xml = simplexml_load_string($this->get('/sitemap.xml')->assertOk()->getContent());
         $locations = array_map('strval', $xml->xpath('//*[local-name()="loc"]'));
-        $this->assertSame([url('/'), url('/register-store'), url('/pricing')], $locations);
+        $this->assertSame([url('/'), url('/register-store'), url('/pricing'), url('/docs')], $locations);
         foreach ($locations as $url) {
             $html = $this->get($url)->assertOk()->assertSee('name="description"', false)
                 ->assertSee('<title>', false)
@@ -27,6 +27,24 @@ class PublicDiscoveryTest extends TestCase
             $this->assertSame(['Organization', 'WebSite', 'WebApplication'], array_column($graph, '@type'));
             $this->assertNotEmpty($graph[0]['sameAs']);
         }
+    }
+
+    public function test_public_guide_links_and_screenshots(): void
+    {
+        $this->get('/login')->assertSeeInOrder(['Pricing</a>', 'href="'.url('/docs').'">Docs</a>'], false);
+        $html = $this->get('/docs')->assertOk()->assertSeeText('FastPOS user guide')
+            ->assertSeeText('cashier@pos.test')->assertDontSee('../README.md')->getContent();
+        preg_match_all('/href="#([^"]+)"/', $html, $anchors);
+        $this->assertContains('local-demo', $anchors[1]);
+        foreach ($anchors[1] as $anchor) {
+            $this->assertStringContainsString('id="'.$anchor.'"', $html);
+        }
+        preg_match_all('/<img [^>]*src="([^"]+)"/', $html, $images);
+        $this->assertCount(5, $images[1]);
+        foreach ($images[1] as $image) {
+            $this->get($image)->assertOk()->assertHeader('Content-Type', 'image/png');
+        }
+        $this->get('/docs/images/unknown.png')->assertNotFound();
     }
 
     public function test_public_information_has_no_login_secrets(): void

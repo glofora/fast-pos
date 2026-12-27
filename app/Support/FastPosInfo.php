@@ -26,6 +26,7 @@ final class FastPosInfo
             'Sign in' => url('/login'),
             'Register a store' => url('/register-store'),
             'Hosting options' => url('/pricing'),
+            'User guide' => url('/docs'),
             'Self-hosting guide' => self::SETUP,
             ...self::LINKS,
             'Email Glofora' => 'mailto:'.self::EMAIL,
