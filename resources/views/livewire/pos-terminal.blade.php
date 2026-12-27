@@ -1519,7 +1519,8 @@
                             WhatsApp
                         </button>
 
-                        <template x-if="navigator.share">
+                        {{-- Alpine invokes function-valued expressions. Only return a boolean here. --}}
+                        <template x-if="typeof navigator.share === 'function'">
                             <button type="button" x-on:click="shareReceipt()" class="btn btn-ghost" style="flex:1; min-width:80px; justify-content:center;">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
                                 Share
@@ -1532,6 +1533,7 @@
                         </button>
                     </div>
 
+                    <span role="status" x-show="receiptShareMessage" x-text="receiptShareMessage"></span>
                     <button type="button" x-on:click="showDigitalModal = false" class="btn btn-ghost" style="width:100%; justify-content:center;">
                         Close
                     </button>
@@ -1940,6 +1942,7 @@ function posApp(catalog, business) {
         whatsappPhone: '',
         whatsappLoading: false,
         generatedReceiptUrl: '',
+        receiptShareMessage: '',
         whatsappCopied: false,
 
         init() {
@@ -2995,6 +2998,7 @@ function posApp(catalog, business) {
         },
 
         openDigitalModal() {
+            this.receiptShareMessage = '';
             this.showDigitalModal = true;
             this.digitalLoading = false;
         },
@@ -3021,42 +3025,44 @@ function posApp(catalog, business) {
 
         async copyReceiptLink() {
             const url = this.generatedReceiptUrl;
+            this.receiptShareMessage = '';
+            this.whatsappCopied = false;
             try {
                 await navigator.clipboard.writeText(url);
-                this.whatsappCopied = true;
-                setTimeout(() => {
-                    this.whatsappCopied = false;
-                }, 2000);
-            } catch (err) {
-                console.error('Failed to copy text: ', err);
-                // Fallback for older browsers
+            } catch {
                 const tempInput = document.createElement('input');
                 tempInput.value = url;
                 document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-                this.whatsappCopied = true;
-                setTimeout(() => {
-                    this.whatsappCopied = false;
-                }, 2000);
+                let copied = false;
+                try {
+                    tempInput.select();
+                    copied = document.execCommand('copy');
+                } catch {
+                    // Some browsers disable both clipboard APIs.
+                } finally {
+                    tempInput.remove();
+                }
+                if (!copied) {
+                    this.receiptShareMessage = 'Copy failed. Select the receipt link above and copy it manually.';
+                    return;
+                }
             }
+            this.whatsappCopied = true;
+            setTimeout(() => { this.whatsappCopied = false; }, 2000);
         },
 
         async shareReceipt() {
-            const url = this.generatedReceiptUrl;
-            if (navigator.share) {
-                try {
-                    await navigator.share({
-                        title: 'Receipt ' + this.receiptNo,
-                        text: `Here is your digital receipt from ${this.business.shop_name}`,
-                        url: url
-                    });
-                } catch (err) {
-                    console.error('Error sharing:', err);
+            this.receiptShareMessage = '';
+            try {
+                await navigator.share({
+                    title: 'Receipt ' + this.receiptNo,
+                    text: `Here is your digital receipt from ${this.business.shop_name}`,
+                    url: this.generatedReceiptUrl
+                });
+            } catch (err) {
+                if (err?.name !== 'AbortError') {
+                    this.receiptShareMessage = 'Sharing is unavailable. Use Copy link instead.';
                 }
-            } else {
-                this.copyReceiptLink();
             }
         }
     };
