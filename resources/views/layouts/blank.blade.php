@@ -33,48 +33,23 @@
             min-height: 100vh;
             display: flex;
             align-items: center;
-            justify-content: center;
-            padding: 32px 16px;
+            flex-direction: column;
+            gap: 24px;
+            padding: 0 0 24px;
             font-size: 14px;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
         }
         .login-card {
+            width: calc(100% - 32px);
+            margin-block: auto;
             background: var(--color-surface);
             border: 1px solid var(--color-border);
             border-radius: 16px;
             padding: 32px;
-            width: 100%;
             max-width: 460px;
         }
-        .brand-row {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-        .brand-mark {
-            width: 24px;
-            height: 24px;
-            border-radius: 6px;
-            background: var(--color-accent-soft);
-            border: 1px solid rgba(16, 185, 129, 0.28);
-            color: var(--color-accent-text);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .logo {
-            font-size: 18px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            color: var(--color-text);
-        }
-        .tagline {
-            font-size: 13px;
-            color: var(--color-muted);
-            margin-bottom: 24px;
-        }
+        .login-card h1 { font-size: 21px; line-height: 1.3; letter-spacing: -.03em; margin-bottom: 24px; }
         .form-label {
             display: block;
             font-size: 13px;
@@ -219,7 +194,6 @@
             padding: 16px;
         }
         .details-modal {
-            width: 100%;
             max-width: 520px;
             max-height: calc(100vh - 32px);
             overflow: auto;
@@ -272,8 +246,12 @@
         }
     </style>
     @livewireStyles
+    @include('layouts.header-styles')
 </head>
 <body>
+    <x-page-header label="Register">
+        <a class="site-action" href="{{ url('/') }}">Sign in →</a>
+    </x-page-header>
     {{ $slot }}
     @livewireScripts
     <script>

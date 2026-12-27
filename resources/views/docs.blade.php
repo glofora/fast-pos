@@ -5,24 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <x-public-info title="FastPOS User Guide | Retail POS Documentation" :canonical="url('/docs')" description="Learn how to set up FastPOS, try the local demo, manage inventory, run checkout, issue receipts and review sales and shifts." />
     @include('docs.styles')
+    @include('layouts.header-styles')
 </head>
 <body id="top">
-<header>
-    <div class="bar">
-        <a class="brand" href="{{ url('/') }}">
-            <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-                <rect width="32" height="32" rx="8" fill="#55e5ae"/>
-                <path d="M7 8h18v13H7zM12 25h8M16 21v4M11 12h6" fill="none" stroke="#10251e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-            </svg>FastPOS
-        </a>
-        <span class="divider">/</span><span class="label">Docs</span>
-        <button id="search" hidden aria-label="Search documentation">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <span>Search the guide</span><kbd>/</kbd>
-        </button>
-        <a class="signin" href="{{ url('/') }}">Sign in <span aria-hidden="true">→</span></a>
-    </div>
-</header>
+<x-page-header label="Docs">
+    <button id="search" hidden aria-label="Search documentation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <span>Search the guide</span><kbd>/</kbd>
+    </button>
+    <a class="site-action" href="{{ url('/') }}">Sign in <span aria-hidden="true">→</span></a>
+</x-page-header>
 <div class="layout">
     <aside>
         <details id="menu" open>

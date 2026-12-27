@@ -38,7 +38,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            padding: 32px 16px;
+            padding: 0 0 32px;
             color: #ededed;
             font-size: 14px;
             line-height: 1.5;
@@ -46,6 +46,8 @@
         }
 
         .wrapper {
+            margin-top: 32px;
+            padding-inline: 16px;
             width: 100%;
             max-width: 440px;
             display: flex;
@@ -324,6 +326,7 @@
         .btn-primary:hover { opacity: 0.9; }
 
         @media print {
+            .wrapper { margin-top: 0; padding-inline: 0; }
             body { background: white; color: black; padding: 0; }
             .wrapper { max-width: 100%; }
             .receipt-card { box-shadow: none; padding: 0; background: white; }
@@ -331,8 +334,10 @@
             .actions { display: none !important; }
         }
     </style>
+    @include('layouts.header-styles')
 </head>
 <body>
+    <x-page-header label="Receipt" />
     <h1 style="position:absolute;margin:0"><x-screen-reader-text>Receipt {{ $sale->receipt_number }}</x-screen-reader-text></h1>
 
 <div class="wrapper">

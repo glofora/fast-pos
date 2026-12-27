@@ -1,5 +1,5 @@
 <style>
-    :root { color-scheme: dark; --line: #2b3034; --muted: #a4adb6; --mint: #62e6b1; --bar: 68px; }
+    :root { color-scheme: dark; --line: #2b3034; --muted: #a4adb6; --mint: #62e6b1; }
     * { box-sizing: border-box; }
     html { scroll-padding-top: calc(var(--bar) + 22px); }
     body { margin: 0; background: #101214; color: #c3cad0; font: 16px/1.7 system-ui, sans-serif; }
@@ -10,14 +10,9 @@
     button, kbd { background: #1a1e21; border: 1px solid #343b40; border-radius: 7px; padding: 5px 10px; }
     button:hover { border-color: var(--mint); }
     :focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
-    header { position: sticky; top: 0; z-index: 3; background: #101214; border-bottom: 1px solid var(--line); }
-    .bar, .layout { max-width: 1240px; margin: auto; padding-inline: clamp(18px, 4vw, 48px); }
-    .bar, .brand, #search:not([hidden]), dialog form { display: flex; align-items: center; gap: 10px; }
-    .bar { height: var(--bar); font-size: 14px; }
-    .bar a, nav a, #results a { text-decoration: none; }
-    .brand { font-size: 20px; letter-spacing: -.8px; font-weight: 700; color: white; }
-    .divider { color: #535b61; font-size: 20px; margin-inline: 3px; }
-    .signin { margin-left: auto; font-weight: 600; }
+    .layout { max-width: 1240px; margin: auto; padding-inline: clamp(18px, 4vw, 48px); }
+    nav a, #results a { text-decoration: none; }
+    #search:not([hidden]), dialog form { display: flex; align-items: center; gap: 10px; }
     #search { margin-left: auto; width: min(32vw,350px); font-size: 14px; color: var(--muted); }
     kbd { margin-left: auto; padding: 1px 6px; font-size: 12px; }
     .layout { display: grid; grid-template-columns: 246px minmax(0, 1fr); gap: clamp(36px, 6vw, 90px); }
@@ -68,7 +63,6 @@
     #results a { display: block; padding: 10px; border-radius: 6px; }
     #results small { display: block; color: #bbc4ca; }
     @media (max-width: 850px) {
-        :root { --bar: 58px; }
         html { scroll-padding-top: 116px; }
         .layout { display: block; }
         aside { position: sticky; top: calc(var(--bar) + 1px); z-index: 2; background: #101214; border: 0; border-bottom: 1px solid var(--line); }
@@ -77,8 +71,8 @@
         aside nav { padding-block: 12px; }
         main { padding-block: 26px; }
         #search { width: auto; padding: 8px; }
+        #search + .site-action { margin-left: 4px; }
         #search span, kbd { display: none; }
-        .signin { margin-left: 4px; }
         table { display: block; overflow: auto; }
         .table-wrap table { display: table; }
     }
@@ -86,6 +80,5 @@
         .quick { grid-template-columns: 1fr; gap: 8px; }
         .quick a { display: grid; grid-template-columns: 34px 1fr; padding: 10px 14px; }
         .quick svg { grid-row: span 2; align-self: center; margin: 0; }
-        .bar { gap: 7px; }
     }
 </style>

@@ -35,18 +35,20 @@
             min-height: 100vh;
             display: flex;
             align-items: center;
-            justify-content: center;
-            padding: 24px 16px;
+            flex-direction: column;
+            gap: 24px;
+            padding: 0 0 24px;
             font-size: 14px;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
         }
         .login-card {
+            width: calc(100% - 32px);
+            margin-block: auto;
             background: var(--color-surface);
             border: 1px solid var(--color-border);
             border-radius: 16px;
             padding: 32px;
-            width: 100%;
             max-width: 400px;
             animation: cardEnter 320ms var(--ease-out) forwards;
         }
@@ -54,46 +56,7 @@
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .logo-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-        .brand-row {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .brand-mark {
-            width: 24px;
-            height: 24px;
-            border-radius: 6px;
-            background: var(--color-accent-soft);
-            border: 1px solid rgba(16, 185, 129, 0.28);
-            color: var(--color-accent-text);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .logo {
-            font-size: 18px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            color: var(--color-text);
-        }
-        .portal-badge {
-            display: inline-flex;
-            align-items: center;
-            font-size: 12px;
-            font-weight: 500;
-            background: rgba(245, 158, 11, 0.12);
-            color: var(--color-warning);
-            padding: 2px 8px;
-            border-radius: 6px;
-            border: 1px solid rgba(245, 158, 11, 0.24);
-        }
+        .login-card h1 { font-size: 21px; line-height: 1.3; letter-spacing: -.03em; margin-bottom: 24px; }
         .form-group { margin-bottom: 16px; }
         .form-label {
             display: block;
@@ -170,21 +133,12 @@
         }
         .return-link:hover { color: var(--color-text); }
     </style>
+    @include('layouts.header-styles')
 </head>
 <body>
+    <x-page-header label="Platform admin" />
     <div class="login-card">
-        <div class="logo-container">
-            <div class="brand-row">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="12" rx="2"/>
-                        <path d="M7 20h10M9 16v4M15 16v4"/>
-                    </svg>
-                </span>
-                <h1 class="logo">FastPOS<x-screen-reader-text> — Super admin sign in</x-screen-reader-text></h1>
-            </div>
-            <span class="portal-badge">Platform admin</span>
-        </div>
+        <h1>Platform admin sign in</h1>
 
         @if (session('status'))
             <div class="alert-success">

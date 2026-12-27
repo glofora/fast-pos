@@ -121,7 +121,7 @@
             z-index: 100;
         }
         .sidebar-brand {
-            height: 56px;
+            height: var(--bar);
             padding: 0 16px;
             display: flex;
             align-items: center;
@@ -267,22 +267,13 @@
             min-width: 0;
             overflow: hidden;
         }
-        .topbar {
-            height: 56px;
-            background: var(--color-surface);
-            border-bottom: 1px solid var(--color-border);
-            padding: 0 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-shrink: 0;
-        }
-        .topbar-title {
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--color-text);
-        }
+        .main-wrapper .site-bar { max-width: none; padding-inline: 24px; }
+        .site-bar #sidebar-toggle, .site-bar #theme-toggle { color: #c3cad0; }
+        .site-bar #theme-toggle:hover { background: #293035; }
+        .site-bar .topbar-user-date { color: #a4adb6 !important; }
         .topbar-user {
+            margin-left: auto;
+            flex: none;
             display: flex;
             align-items: center;
             gap: 12px;
@@ -685,7 +676,7 @@
             }
             .sidebar-backdrop.active { display: block; }
             #sidebar-toggle { display: flex !important; }
-            .topbar { padding: 0 16px; }
+            .main-wrapper .site-bar { padding-inline: 14px; }
             .main-content { padding: 16px; }
         }
         @media (max-width: 480px) {
@@ -773,6 +764,7 @@
             .modal-box { width: 95% !important; padding: 20px !important; }
         }
     </style>
+    @include('layouts.header-styles')
 </head>
 <body>
 
@@ -891,13 +883,12 @@
 
 {{-- MAIN CONTENT --}}
 <div class="main-wrapper">
-    <div class="topbar">
-        <div style="display: flex; align-items: center; gap: 12px;">
-            <button id="sidebar-toggle" style="background: none; border: none; color: var(--color-text); cursor: pointer; display: none; align-items: center; justify-content: center; padding: 4px;" aria-label="Open navigation">
+    <x-page-header :label="$title ?? str(request()->route()->getName())->after('admin.')->replace(['.', '-'], ' ')->title()">
+        <x-slot:leading>
+            <button id="sidebar-toggle" style="background: none; border: none; cursor: pointer; display: none; align-items: center; justify-content: center; padding: 4px;" aria-label="Open navigation">
                 <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="width: 18px; height: 18px;"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
-            <span class="topbar-title">{{ $title ?? 'Dashboard' }}</span>
-        </div>
+        </x-slot:leading>
         <div class="topbar-user">
             <button id="theme-toggle" class="btn-theme-toggle" title="Toggle theme" aria-label="Toggle theme">
                 <svg id="theme-toggle-dark-icon" style="width: 16px; height: 16px; display: none;" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
@@ -909,7 +900,7 @@
             </button>
             <span class="topbar-user-date mono text-muted" style="font-size: 12px;">{{ now()->format('D, d M Y') }}</span>
         </div>
-    </div>
+    </x-page-header>
     <main class="main-content">
         <div class="content-container">
             {{ $slot }}

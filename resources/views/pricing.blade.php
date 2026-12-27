@@ -18,10 +18,14 @@
         footer a { color: #b9b9bf; }
         footer nav { margin-bottom: 8px; }
     </style>
+    @include('layouts.header-styles')
 </head>
 <body>
+<x-page-header label="Pricing">
+    <a class="site-action" href="{{ url('/') }}">Sign in →</a>
+</x-page-header>
 <main>
-    <a href="{{ url('/') }}">← FastPOS sign in</a>
+
     <h1>FastPOS pricing and hosting</h1>
     <p>FastPOS is open-source point of sale software for retail stores. With either hosting option, you can scan barcodes at checkout, share digital receipts, track stock and review shift sales in your browser.</p>
     <section>

@@ -1,14 +1,5 @@
 <main class="login-card">
-    <div class="brand-row">
-        <span class="brand-mark" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="12" rx="2"/>
-                <path d="M7 20h10M9 16v4M15 16v4"/>
-            </svg>
-        </span>
-        <h1 class="logo">FastPOS<x-screen-reader-text> — Register your store</x-screen-reader-text></h1>
-    </div>
-    <div class="tagline">Register your retail store with FastPOS</div>
+    <h1>Register your store</h1>
 
     @if ($successMessage)
         @php
