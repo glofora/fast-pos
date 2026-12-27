@@ -27,13 +27,17 @@ class SuperAdminDashboard extends Component
         // Calculations calculated across all stores
         $totalStores = Store::count();
         $activeStores = Store::where('is_active', true)->count();
-        $totalPlatformSales = DB::table('sales')->where('is_refunded', 0)->sum('total_amount');
+        $trainingStore = Store::where('email', Store::TRAINING_EMAIL)->first();
+        $totalPlatformSales = DB::table('sales')->where('is_refunded', 0)
+            ->when($trainingStore, fn ($query) => $query->where('store_id', '!=', $trainingStore->id))
+            ->sum('total_amount');
 
         return view('livewire.super-admin-dashboard', [
             'stores'             => $stores,
             'totalStores'        => $totalStores,
             'activeStores'       => $activeStores,
             'totalPlatformSales' => $totalPlatformSales,
+            'trainingStore' => $trainingStore,
         ])->layout('layouts.admin');
     }
 }

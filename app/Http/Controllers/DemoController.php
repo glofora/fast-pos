@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\DemoCatalog;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -11,68 +12,26 @@ final class DemoController extends Controller
     public const ROLES = ['admin@pos.test' => 'Admin', 'cashier@pos.test' => 'Cashier'];
     public const PASSWORD = 'FastPOS-Demo-Only-27';
 
-    // Name, retail price, category, opening delivery, cost per unit (INR).
-    private const PRODUCTS = [
-        ['Apples', 80, 'Produce', 20, 54],
-        ['Bananas', 40, 'Produce', 15, 26],
-        ['Whole milk', 55, 'Dairy', 12, 45],
-        ['Brown bread', 45, 'Bakery', 7, 30],
-        ['Basmati rice', 110, 'Pantry', 16, 84],
-        ['Tea', 95, 'Drinks', 10, 65],
-        ['Tomatoes', 35, 'Produce', 21, 23],
-        ['Carrots', 60, 'Produce', 14, 41],
-        ['Curd', 35, 'Dairy', 19, 24],
-        ['Paneer', 125, 'Dairy', 10, 98],
-        ['Butter', 65, 'Dairy', 8, 51],
-        ['Croissant', 70, 'Bakery', 12, 42],
-        ['Milk buns', 30, 'Bakery', 18, 20],
-        ['Banana cake', 90, 'Bakery', 9, 59],
-        ['Red lentils', 120, 'Pantry', 21, 89],
-        ['Sunflower oil', 155, 'Pantry', 17, 121],
-        ['Wheat flour', 65, 'Pantry', 20, 47],
-        ['Orange juice', 85, 'Drinks', 18, 58],
-        ['Filter coffee', 145, 'Drinks', 12, 108],
-        ['Sparkling water', 40, 'Drinks', 30, 25],
-        ['Salted peanuts', 50, 'Snacks', 20, 32],
-        ['Potato chips', 25, 'Snacks', 32, 16],
-        ['Oat cookies', 75, 'Snacks', 14, 52],
-        ['Trail mix', 130, 'Snacks', 10, 92],
-    ];
-
-    private const CUSTOMERS = [
-        'Walk-in', 'Maya', 'Arun', 'Leela', 'Dev', 'Nisha', 'Ravi',
-        'Anjali', 'Ishan', 'Sara', 'Neha', 'Kabir', 'Asha',
-    ];
-
     private function sampleStore(): array
     {
         $demo = [
             'expires' => now()->addMinutes(30)->timestamp,
-            'stock' => array_column(self::PRODUCTS, 3),
+            'stock' => array_column(DemoCatalog::PRODUCTS, 3),
             'open' => false,
             'cash' => 0,
             'sales' => [],
             'purchases' => [],
             'shifts' => [],
         ];
-        foreach (self::PRODUCTS as $id => $product) {
+        foreach (DemoCatalog::PRODUCTS as $id => $product) {
             $demo['purchases'][] = [$id, $product[3]];
         }
 
-        // Each row is one closed shift. Each sale uses a customer, product and quantity.
-        $history = [
-            [[1, 0, 2], [2, 5, 1], [3, 12, 3], [4, 15, 1]],
-            [[5, 2, 4], [6, 7, 2], [7, 18, 1], [8, 21, 4]],
-            [[9, 4, 2], [10, 3, 2], [11, 9, 1], [12, 20, 3]],
-            [[0, 1, 3], [2, 13, 1], [5, 16, 2], [6, 10, 2]],
-            [[7, 8, 2], [8, 11, 3], [9, 22, 2], [10, 17, 1]],
-            [[11, 14, 1], [12, 23, 2], [0, 19, 3], [3, 6, 4]],
-        ];
-        foreach ($history as $orders) {
+        foreach (DemoCatalog::SHIFTS as $orders) {
             $demo['shifts'][] = ['sales' => 0, 'revenue' => 0, 'cash' => 0];
             foreach ($orders as $index => [$customer, $product, $qty]) {
                 $demo['stock'][$product] -= $qty;
-                $this->recordSale($demo, self::CUSTOMERS[$customer], $qty * self::PRODUCTS[$product][1],
+                $this->recordSale($demo, DemoCatalog::CUSTOMERS[$customer], $qty * DemoCatalog::PRODUCTS[$product][1],
                     ['Cash', 'Card', 'UPI', 'Cash'][$index]);
             }
         }
@@ -106,8 +65,8 @@ final class DemoController extends Controller
     {
         return response()->view('demo', [
             'demo' => $this->state($request),
-            'products' => self::PRODUCTS,
-            'customers' => self::CUSTOMERS,
+            'products' => DemoCatalog::PRODUCTS,
+            'customers' => DemoCatalog::CUSTOMERS,
             'roles' => self::ROLES,
             'password' => self::PASSWORD,
         ])->header('Cache-Control', 'private, no-store');
@@ -136,14 +95,14 @@ final class DemoController extends Controller
             $demo['role'] = $demo['role'] === 'Admin' ? 'Cashier' : 'Admin';
         } elseif ($action === 'restock') {
             abort_unless($demo['role'] === 'Admin', 403);
-            $data = $request->validate(['product' => ['required', 'integer', Rule::in(array_keys(self::PRODUCTS))]]);
+            $data = $request->validate(['product' => ['required', 'integer', Rule::in(array_keys(DemoCatalog::PRODUCTS))]]);
             if (count($demo['purchases']) >= 54) {
                 return $back->with('demoMessage', 'Purchase limit reached. End the demo to reset.');
             }
             $id = (int) $data['product'];
             $demo['stock'][$id] += 10;
             array_unshift($demo['purchases'], [$id, 10]);
-            $back->with('demoMessage', 'Purchased 10 units of '.self::PRODUCTS[$id][0].'.');
+            $back->with('demoMessage', 'Purchased 10 units of '.DemoCatalog::PRODUCTS[$id][0].'.');
         } elseif ($action === 'open' && !$demo['open']) {
             if (count($demo['shifts']) >= 36) {
                 return $back->with('demoMessage', 'Shift limit reached. End the demo to reset.');
@@ -156,13 +115,13 @@ final class DemoController extends Controller
             $back->with('demoMessage', 'Shift closed. Cash sales ₹'.$demo['cash'].'.');
         } elseif ($action === 'checkout' && $demo['open']) {
             $data = $request->validate([
-                'customer' => ['required', 'string', Rule::in(self::CUSTOMERS)],
+                'customer' => ['required', 'string', Rule::in(DemoCatalog::CUSTOMERS)],
                 'payment' => ['required', 'string', Rule::in(['Cash', 'Card', 'UPI'])],
-                'qty' => 'required|array|max:'.count(self::PRODUCTS),
+                'qty' => 'required|array|max:'.count(DemoCatalog::PRODUCTS),
                 'qty.*' => 'required|integer|between:0,999',
             ]);
             $total = 0;
-            foreach (self::PRODUCTS as $i => [$name, $price]) {
+            foreach (DemoCatalog::PRODUCTS as $i => [$name, $price]) {
                 $qty = (int) ($data['qty'][$i] ?? 0);
                 if ($qty > $demo['stock'][$i]) {
                     return $back->with('demoMessage', 'Insufficient stock for '.$name.'.');

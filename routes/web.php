@@ -41,6 +41,8 @@ Route::middleware('auth')->group(function () {
 
     // ─── Super Admin-Only Routes ───
     Route::middleware('superadmin')->prefix('superadmin')->name('superadmin.')->group(function () {
+        Route::post('/training-store', \App\Http\Controllers\TrainingStoreController::class)
+            ->middleware('throttle:3,1')->name('training');
         Route::get('/', \App\Livewire\SuperAdminDashboard::class)->name('dashboard');
         Route::get('/stores', \App\Livewire\SuperAdmin\Stores::class)->name('stores');
     });

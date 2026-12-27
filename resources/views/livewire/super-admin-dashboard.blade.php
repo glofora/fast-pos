@@ -3,6 +3,18 @@
     <x-slot name="title">Super Admin — Manage Stores</x-slot>
 
     {{-- Platform Metrics --}}
+    <div class="card mb-4" style="padding:16px">
+        @if($trainingStore)
+            <strong>Training store #{{ $trainingStore->id }}</strong>
+            <p>Training sales are excluded from platform sales volume.</p>
+        @else
+            <form method="post" action="{{ url('/superadmin/training-store') }}">
+                @csrf
+                <p>Create a persistent training store with sample sales and two private logins. Save the generated passwords when they appear.</p>
+                <button class="btn btn-accent" type="submit">Create training store</button>
+            </form>
+        @endif
+    </div>
     <div class="grid-3 mb-4">
         <div class="stat-card">
             <div class="stat-label">Registered stores</div>

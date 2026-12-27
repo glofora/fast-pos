@@ -10,6 +10,16 @@ class SaleItem extends Model
 {
     use HasFactory;
 
+    protected static function booted(): void
+    {
+        // Items inherit tenancy through their sale, including aggregate reports.
+        static::addGlobalScope('store', function ($query) {
+            if (auth()->hasUser() && auth()->user()->store_id) {
+                $query->whereIn('sale_items.sale_id', Sale::select('id'));
+            }
+        });
+    }
+
     protected $fillable = [
         'sale_id', 'product_id', 'quantity', 'unit_price', 
         'discount_amount', 'tax_amount', 'tax_rate', 'total_price', 'unit_id'

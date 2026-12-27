@@ -9,6 +9,8 @@ class Store extends Model
 {
     use HasFactory;
 
+    public const TRAINING_EMAIL = 'training-store@fastpos.invalid';
+
     protected $fillable = ['name', 'owner_name', 'phone', 'whatsapp_number', 'email', 'is_active'];
 
     protected $casts = [
