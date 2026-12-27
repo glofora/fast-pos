@@ -18,6 +18,10 @@
 
 <p align="center"><a href="https://glofora.com/fastpos.php">Product tour</a> · <a href="https://pos.glofora.com/register-store">Register a store</a> · <a href="#self-hosting">Self-hosting</a></p>
 
+## Documentation
+
+Read the [FastPOS user guide](docs/user-guide.md) for store setup, checkout, inventory, customer credit, loyalty, reporting and platform administration. The [local demo](docs/user-guide.md#local-demo) includes sample usernames and passwords for all three roles in a disposable installation.
+
 ## From barcode to receipt
 
 | Build a ticket | Complete the sale |
