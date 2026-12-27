@@ -35,6 +35,14 @@
         <div class="register-row"><a href="{{ url('/login') }}">Return to store sign in</a></div>
     </main>
     <script>
+        // Logout and expiry both return here. Also clear earlier demo-only keys.
+        try {
+            for (const storage of [sessionStorage, localStorage]) {
+                for (const key of Object.keys(storage)) {
+                    if (/^demo_bills_[a-f0-9]{32}$/.test(key)) storage.removeItem(key);
+                }
+            }
+        } catch {}
         const roles = document.querySelectorAll('[data-email]');
         roles.forEach(button => {
             button.onclick = () => {

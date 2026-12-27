@@ -113,7 +113,7 @@ Open `/shift`, enter the starting cash and open the register. In `/pos`, scan a 
 | **F8** | Check out the current sale |
 | **F9** | Clear the current cart |
 
-Held bills live in the browser’s local storage. Resume them on the same device and browser profile before clearing site data. A held bill is not a completed sale.
+Held bills are shared by operators of the same store in this browser profile. Demo bills are limited to the current tab and demo session. Resume them on the same device and browser profile before clearing site data. A held bill is not a completed sale.
 
 ### Payments and receipts
 

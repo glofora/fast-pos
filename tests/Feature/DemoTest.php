@@ -28,7 +28,7 @@ class DemoTest extends TestCase
         $this->get('/admin')->assertOk()->assertSee('Switch to cashier');
         $this->get('/admin/users')->assertOk()->assertSee('read-only');
         $this->get('/admin/inventory')->assertOk()->assertSee('Apples');
-        $this->get('/pos')->assertOk();
+        $this->get('/pos')->assertOk()->assertSee('demo_bills_'.session('demo_id'))->assertDontSee('fastpos_held_bills_store_');
         $this->post('/demo/switch')->assertRedirect('/shift');
         $this->get('/shift')->assertOk()->assertSee('Switch to admin');
         $this->get('/pos')->assertRedirect('/shift');
