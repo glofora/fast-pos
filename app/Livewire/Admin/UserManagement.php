@@ -34,6 +34,7 @@ class UserManagement extends Component
 
     public function create(): void
     {
+        abort_if(session()->has('demo_id'), 403);
         $this->validate();
 
         User::create([
@@ -61,6 +62,7 @@ class UserManagement extends Component
 
     public function update(): void
     {
+        abort_if(session()->has('demo_id'), 403);
         $this->validate();
 
         $user = User::findOrFail($this->editingId);
@@ -77,6 +79,7 @@ class UserManagement extends Component
 
     public function delete(int $id): void
     {
+        abort_if(session()->has('demo_id'), 403);
         if ($id === auth()->id()) {
             session()->flash('error', 'You cannot delete your own account.');
             return;

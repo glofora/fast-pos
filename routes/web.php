@@ -24,7 +24,8 @@ use App\Http\Controllers\DemoController;
 require __DIR__.'/auth.php';
 
 Route::get('/demo', [DemoController::class, 'show'])->middleware('guest');
-Route::post('/demo', [DemoController::class, 'update'])->middleware(['guest', 'throttle:60,1']);
+Route::post('/demo', [DemoController::class, 'update'])->middleware(['guest', 'throttle:6,1']);
+Route::post('/demo/switch', [DemoController::class, 'switchRole'])->middleware('auth');
 
 Route::get('/', [AuthenticatedSessionController::class, 'home'])->name('dashboard');
 

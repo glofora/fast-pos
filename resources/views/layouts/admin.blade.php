@@ -873,6 +873,7 @@
             @else
                 <span class="badge badge-admin">Admin</span>
             @endif
+            @include('layouts.demo-switch')
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" style="background:none;border:none;color:var(--color-muted);cursor:pointer;font-size:12px;font-family:inherit;">Sign out</button>

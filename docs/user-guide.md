@@ -15,11 +15,11 @@ Choose **Try Demo** on the sign-in page or [open the live demo](https://pos.glof
 
 Each fresh demo starts with 24 products in six categories, 12 customers, 24 purchases and 24 sales across six closed shifts. The starting revenue is ₹3,295.
 
-1. As **Cashier**, open a shift and filter by **Snacks**. Enter two units of trail mix, select a sample customer and record a ₹260 UPI sale. Close the shift.
-2. Choose **Switch to admin**. Expand **Shifts** to see shift #7, then check the new revenue of ₹3,555. Open **Customers** to review spending. Select **Add 10** in inventory and open **Purchases** to see the delivery and cost.
-3. Switch back to close the shift. **End demo** clears the sample store immediately. Otherwise it expires 30 minutes after starting.
+1. As **Admin**, explore the dashboard, inventory, purchases and reports. Open the POS terminal to try checkout.
+2. Choose **Switch to cashier**, open a shift and record a sample sale. Switch back to admin to review it in Sales.
+3. Sign out to end the demo. Your temporary store expires after 30 minutes.
 
-This browser-session simulation has no access to live accounts, payments or store records. Both roles share changes in the same session. For full features such as printing, staff settings and platform administration, use the separate local installation below.
+Both roles use the real FastPOS screens and share one isolated sample database in your session. Use fictional data only. Platform administration and account changes are unavailable.
 
 ## Local demo
 

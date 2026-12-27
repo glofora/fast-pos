@@ -39,10 +39,9 @@
     @if(session('demoMessage') || $errors->any())
         <p role="status">{{ session('demoMessage') ?? $errors->first() }}</p>
     @endif
-    @if(!$demo)
         <section class="login">
             <h1>Try FastPOS</h1>
-            <p>Explore a sample store as an admin or cashier. This simulation resets after 30 minutes. Use only the demo credentials below.</p>
+            <p>Explore a sample store as an admin or cashier. Your private demo store resets after 30 minutes. Use only the demo credentials below.</p>
             <div class="row">
                 @foreach($roles as $email => $role)
                     <button type="button" data-email="{{ $email }}">{{ $role }}</button>
@@ -65,115 +64,6 @@
                 };
             });
         </script>
-    @else
-        <form method="post" class="row">
-            @csrf
-            <h1>{{ $demo['role'] }} demo</h1>
-            <button name="action" value="switch">Switch to {{ $demo['role'] === 'Admin' ? 'cashier' : 'admin' }}</button>
-            <button name="action" value="exit">End demo</button>
-        </form>
-        <p>Sample store · No real payments · Resets in {{ ceil(($demo['expires'] - now()->timestamp) / 60) }} min</p>
-        @if($demo['role'] === 'Admin')
-            <section>
-                <h2>Sales overview</h2>
-                <p>{{ count($demo['sales']) }} sales · ₹{{ array_sum(array_column($demo['sales'], 1)) }} revenue</p>
-                <details>
-                    <summary>View transactions</summary>
-                    @foreach($demo['sales'] as [$customer, $amount, $payment, $shift])
-                        <div class="row item"><span>{{ $customer }} · {{ $payment }} <small>Shift #{{ $shift }}</small></span><strong>₹{{ $amount }}</strong></div>
-                    @endforeach
-                </details>
-                <details>
-                    <summary>Shifts ({{ count($demo['shifts']) }})</summary>
-                    @foreach(array_reverse($demo['shifts'], true) as $index => $shift)
-                        <div class="row item">
-                            <span>Shift #{{ $index + 1 }} · {{ $loop->first && $demo['open'] ? 'Open' : 'Closed' }}
-                                <small>{{ $shift['sales'] }} sales · ₹{{ $shift['cash'] }} cash</small>
-                            </span>
-                            <strong>₹{{ $shift['revenue'] }}</strong>
-                        </div>
-                    @endforeach
-                </details>
-                <details>
-                    <summary>Purchases ({{ count($demo['purchases']) }})</summary>
-                    @foreach($demo['purchases'] as [$id, $qty])
-                        <div class="row item">
-                            <span>{{ $products[$id][0] }} <small>{{ $qty }} units × ₹{{ $products[$id][4] }}</small></span>
-                            <strong>₹{{ $qty * $products[$id][4] }}</strong>
-                        </div>
-                    @endforeach
-                </details>
-                <details>
-                    <summary>Customers ({{ count($customers) - 1 }})</summary>
-                    @foreach(array_slice($customers, 1) as $name)
-                        <div class="row item">{{ $name }} <span>₹{{ collect($demo['sales'])->where(0, $name)->sum(1) }} spent</span></div>
-                    @endforeach
-                </details>
-            </section>
-            <section>
-                <h2>Inventory ({{ count($products) }})</h2>
-                @include('demo-category-filter')
-                @foreach($products as $i => [$name, $price, $category])
-                    <form method="post" class="row item" data-category="{{ $category }}">
-                        @csrf
-                        <input type="hidden" name="product" value="{{ $i }}">
-                        <span>{{ $name }} · {{ $demo['stock'][$i] }} in stock <small>{{ $category }} · ₹{{ $price }}</small></span>
-                        <button name="action" value="restock">Add 10</button>
-                    </form>
-                @endforeach
-            </section>
-        @else
-            <section>
-                <form method="post" class="row">
-                    @csrf
-                    @if($demo['open'])
-                        <strong>Cash sales ₹{{ $demo['cash'] }}</strong>
-                        <button name="action" value="close">Close shift</button>
-                    @else
-                        <strong>Start with an empty drawer</strong>
-                        <button name="action" value="open" class="primary">Open shift</button>
-                    @endif
-                </form>
-            </section>
-            @if($demo['open'])
-                <section>
-                    <h2>New sale</h2>
-                    @include('demo-category-filter')
-                    <form method="post" id="cart">
-                        @csrf
-                        @foreach($products as $i => [$name, $price, $category])
-                            <label class="row item" data-category="{{ $category }}">
-                                <span>{{ $name }} · ₹{{ $price }} <small>({{ $demo['stock'][$i] }} left)</small></span>
-                                <input type="number" data-price="{{ $price }}" name="qty[{{ $i }}]" min="0" max="{{ min(999, $demo['stock'][$i]) }}" value="0" required>
-                            </label>
-                        @endforeach
-                        <div class="grid">
-                            <label>Customer<select name="customer">@foreach($customers as $name)<option>{{ $name }}</option>@endforeach</select></label>
-                            <label>Payment<select name="payment"><option>Cash</option><option>Card</option><option>UPI</option></select></label>
-                        </div>
-                        <div class="row"><output>₹0</output><button name="action" value="checkout" class="primary">Complete sample sale</button></div>
-                    </form>
-                </section>
-                <script>
-                    const cart = document.querySelector('#cart');
-                    cart.oninput = () => {
-                        const total = [...cart.querySelectorAll('[data-price]')].reduce((sum, field) => sum + Number(field.value) * field.dataset.price, 0);
-                        cart.querySelector('output').textContent = '₹' + total;
-                    };
-                </script>
-            @endif
-        @endif
-    @endif
-    @if($demo && ($demo['role'] === 'Admin' || $demo['open']))
-        <script>
-            document.querySelector('#filter').onchange = event => {
-                const category = event.target.value;
-                for (const row of document.querySelectorAll('[data-category]')) {
-                    row.hidden = category !== '' && row.dataset.category !== category;
-                }
-            };
-        </script>
-    @endif
 </main>
 </body>
 </html>

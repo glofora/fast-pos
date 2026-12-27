@@ -17,10 +17,14 @@
             <h1 class="page-title">Staff &amp; users</h1>
             <p class="page-subtitle">Store administrators and cashier register logins</p>
         </div>
+        @if(session("demo_id"))
+            <small>Demo accounts are read-only</small>
+        @else
         <button wire:click="openCreateModal" class="btn btn-accent">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             New user
         </button>
+        @endif
     </div>
 
     <div class="card" style="padding:0;overflow:hidden;">
@@ -43,9 +47,9 @@
                         <td><span class="badge {{ $u->role==='admin' ? 'badge-admin' : 'badge-cashier' }}">{{ ucfirst($u->role) }}</span></td>
                         <td class="mono" style="color:var(--color-muted);font-size:0.75rem;">{{ $u->created_at->format('d M Y') }}</td>
                         <td style="text-align:right;">
-                            <button wire:click="edit({{ $u->id }})" class="btn btn-ghost btn-sm">Edit</button>
+                            <button @disabled(session('demo_id')) wire:click="edit({{ $u->id }})" class="btn btn-ghost btn-sm">Edit</button>
                             @if($u->id !== auth()->id())
-                            <button wire:click="delete({{ $u->id }})" wire:confirm="Delete this user?" class="btn btn-danger btn-sm" style="margin-left:0.3rem;">Delete</button>
+                            <button @disabled(session('demo_id')) wire:click="delete({{ $u->id }})" wire:confirm="Delete this user?" class="btn btn-danger btn-sm" style="margin-left:0.3rem;">Delete</button>
                             @endif
                         </td>
                     </tr>

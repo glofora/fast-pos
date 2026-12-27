@@ -16,6 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->web(append: [\App\Http\Middleware\UseDemoStore::class]);
+        $middleware->appendToPriorityList(\Illuminate\Session\Middleware\StartSession::class, \App\Http\Middleware\UseDemoStore::class);
         $middleware->redirectGuestsTo(fn (Request $request) => $request->is('superadmin*') ? route('superadmin.login') : route('login'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
