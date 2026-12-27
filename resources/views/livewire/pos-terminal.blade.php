@@ -1781,6 +1781,10 @@
     {{-- Alpine.js --}}
     <script>
 function posApp(catalog, business) {
+    // Only share parked carts between operators at the same store.
+    const billKey = @js(session('demo_id') ? 'demo_bills_'.session('demo_id') : 'fastpos_held_bills_store_'.auth()->user()->store_id);
+    const billStorage = () => @js(session()->has('demo_id')) ? sessionStorage : localStorage;
+
     return {
         catalog: catalog,
         business: business,
@@ -1956,9 +1960,9 @@ function posApp(catalog, business) {
                 }
             });
 
-            // Load held bills from localStorage
+            // Load held bills for this store
             try {
-                const saved = localStorage.getItem(@js(session('demo_id') ? 'demo_bills_'.session('demo_id') : 'fastpos_held_bills'));
+                const saved = billStorage().getItem(billKey);
                 this.heldBills = saved ? JSON.parse(saved) : [];
             } catch (e) {
                 this.heldBills = [];
@@ -2358,7 +2362,7 @@ function posApp(catalog, business) {
             };
 
             this.heldBills.push(bill);
-            localStorage.setItem(@js(session('demo_id') ? 'demo_bills_'.session('demo_id') : 'fastpos_held_bills'), JSON.stringify(this.heldBills));
+            billStorage().setItem(billKey, JSON.stringify(this.heldBills));
 
             this.clearCart();
             this.selectedCustomer = null;
@@ -2394,7 +2398,7 @@ function posApp(catalog, business) {
             this.paymentMethod = bill.paymentMethod || 'cash';
 
             this.heldBills = this.heldBills.filter(b => b.id !== billId);
-            localStorage.setItem(@js(session('demo_id') ? 'demo_bills_'.session('demo_id') : 'fastpos_held_bills'), JSON.stringify(this.heldBills));
+            billStorage().setItem(billKey, JSON.stringify(this.heldBills));
             this.showHeldBillsModal = false;
             this.$nextTick(() => { if (this.$refs.barcodeInput) this.$refs.barcodeInput.focus(); });
         },
@@ -2402,7 +2406,7 @@ function posApp(catalog, business) {
         deleteHeldBill(billId) {
             if (!confirm('Are you sure you want to delete this held bill?')) return;
             this.heldBills = this.heldBills.filter(b => b.id !== billId);
-            localStorage.setItem(@js(session('demo_id') ? 'demo_bills_'.session('demo_id') : 'fastpos_held_bills'), JSON.stringify(this.heldBills));
+            billStorage().setItem(billKey, JSON.stringify(this.heldBills));
             this.$nextTick(() => { if (this.$refs.barcodeInput) this.$refs.barcodeInput.focus(); });
         },
 
