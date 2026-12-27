@@ -19,10 +19,14 @@ class PageHeaderTest extends TestCase
             ->get('/profile')->assertOk()->assertSee('site-head')->assertSee('data-update-uri=', false);
     }
 
-    public function test_shared_header_is_used_outside_checkout(): void
+    public function test_shared_header_is_used_outside_checkout_and_sign_in(): void
     {
         $this->withoutVite();
-        foreach (['/', '/login', '/docs', '/pricing', '/register-store', '/superadmin/login', '/forgot-password'] as $path) {
+        foreach (['/', '/login', '/superadmin/login', '/demo'] as $path) {
+            $this->get($path)->assertOk()->assertDontSee('site-head')
+                ->assertSee('class="login-brand"', false)->assertSee('pos_theme');
+        }
+        foreach (['/docs', '/pricing', '/register-store', '/forgot-password'] as $path) {
             $this->get($path)->assertOk()->assertSee('<header class="site-head">', false);
         }
 
