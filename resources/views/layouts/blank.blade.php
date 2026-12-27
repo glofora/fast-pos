@@ -3,16 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FastPOS — Register your store</title>
-    <x-public-info :canonical="url('/register-store')" description="Register a new retail store with FastPOS by Glofora and request activation for checkout, inventory and sales reports." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <x-public-info title="Register Your Retail Store | FastPOS by Glofora" :canonical="url('/register-store')" description="Register a new retail store with FastPOS by Glofora and request activation for checkout, inventory and sales reports." />
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         :root {
-            --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
             --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
             --color-bg-deep:       #0f0f10;
             --color-bg:            #141415;
@@ -22,13 +18,13 @@
             --color-border-strong: rgba(237, 237, 237, 0.16);
             --color-text:          #ededed;
             --color-text-secondary:#a1a1a6;
-            --color-muted:         #7a7a80;
+            --color-muted:         #a1a1a6;
             --color-accent:        #10b981;
             --color-accent-hov:    #34d399;
             --color-accent-ink:    #071a12;
             --color-accent-text:   #34d399;
             --color-accent-soft:   rgba(16, 185, 129, 0.12);
-            --color-danger:        #e5484d;
+            --color-danger:        #ff8589;
         }
         body {
             font-family: var(--font-sans);

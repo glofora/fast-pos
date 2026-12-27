@@ -1,4 +1,4 @@
-<div class="login-card">
+<main class="login-card">
     <div class="brand-row">
         <span class="brand-mark" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -8,7 +8,7 @@
         </span>
         <h1 class="logo">FastPOS<x-screen-reader-text> — Register your store</x-screen-reader-text></h1>
     </div>
-    <div class="tagline">Register a new store tenancy</div>
+    <div class="tagline">Register your retail store with FastPOS</div>
 
     @if ($successMessage)
         @php
@@ -101,38 +101,38 @@
     @else
         <form wire:submit.prevent="register">
             <div class="form-group">
-                <label class="form-label">Store name</label>
-                <input type="text" wire:model="storeName" class="form-input" placeholder="Corner Mart" required autofocus>
+                <label class="form-label" for="storeName">Store name</label>
+                <input id="storeName" autocomplete="organization" type="text" wire:model="storeName" class="form-input" placeholder="Corner Mart" required autofocus>
                 @error('storeName') <div class="form-error">{{ $message }}</div> @enderror
             </div>
 
             <div class="form-group">
-                <label class="form-label">Owner name</label>
-                <input type="text" wire:model="ownerName" class="form-input" placeholder="Rahul Sharma" required>
+                <label class="form-label" for="ownerName">Owner name</label>
+                <input id="ownerName" autocomplete="name" type="text" wire:model="ownerName" class="form-input" placeholder="Rahul Sharma" required>
                 @error('ownerName') <div class="form-error">{{ $message }}</div> @enderror
             </div>
 
             <div class="form-group">
-                <label class="form-label">Phone number</label>
-                <input type="text" wire:model="phone" class="form-input" placeholder="+91 98765 43210" required>
+                <label class="form-label" for="phone">Phone number</label>
+                <input id="phone" autocomplete="tel" type="text" wire:model="phone" class="form-input" placeholder="+91 98765 43210" required>
                 @error('phone') <div class="form-error">{{ $message }}</div> @enderror
             </div>
 
             <div class="form-group">
-                <label class="form-label">WhatsApp number</label>
-                <input type="text" wire:model="whatsappNumber" class="form-input" placeholder="+91 98765 43210" required>
+                <label class="form-label" for="whatsappNumber">WhatsApp number</label>
+                <input id="whatsappNumber" type="text" wire:model="whatsappNumber" class="form-input" placeholder="+91 98765 43210" required>
                 @error('whatsappNumber') <div class="form-error">{{ $message }}</div> @enderror
             </div>
 
             <div class="form-group">
-                <label class="form-label">Email address (login)</label>
-                <input type="email" wire:model="email" class="form-input" placeholder="owner@cornermart.com" required>
+                <label class="form-label" for="email">Email address (login)</label>
+                <input id="email" autocomplete="username" type="email" wire:model="email" class="form-input" placeholder="owner@cornermart.com" required>
                 @error('email') <div class="form-error">{{ $message }}</div> @enderror
             </div>
 
             <div class="form-group">
-                <label class="form-label">Password</label>
-                <input type="password" wire:model="password" class="form-input" placeholder="Password" required>
+                <label class="form-label" for="password">Password</label>
+                <input id="password" autocomplete="new-password" type="password" wire:model="password" class="form-input" placeholder="Password" required>
                 @error('password') <div class="form-error">{{ $message }}</div> @enderror
             </div>
 
@@ -143,8 +143,8 @@
 
             <!-- Math Captcha -->
             <div class="form-group" style="margin-bottom: 20px;">
-                <label class="form-label">Security check: {{ $captchaQuestion }}</label>
-                <input type="text" wire:model="userCaptchaInput" class="form-input" placeholder="Answer" required>
+                <label class="form-label" for="userCaptchaInput">Security check: {{ $captchaQuestion }}</label>
+                <input id="userCaptchaInput" type="text" wire:model="userCaptchaInput" class="form-input" placeholder="Answer" required>
                 @error('userCaptchaInput') <div class="form-error">{{ $message }}</div> @enderror
             </div>
 
@@ -158,4 +158,4 @@
             </a>
         </div>
     @endif
-</div>
+</main>

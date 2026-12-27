@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>FastPOS pricing and hosting options | Glofora</title>
-    <x-public-info :canonical="url('/pricing')" :description="App\Support\FastPosInfo::PRICING" />
+    <x-public-info title="FastPOS Pricing | Cloud Hosting and Free Self-Hosting" :canonical="url('/pricing')" :description="App\Support\FastPosInfo::PRICING" />
     <style>
         * { box-sizing: border-box; }
         body { background: #141415; color: #ededed; font: 16px/1.6 system-ui, sans-serif; margin: 0; }
@@ -24,6 +23,7 @@
 <main>
     <a href="{{ url('/') }}">← FastPOS sign in</a>
     <h1>FastPOS pricing and hosting</h1>
+    <p>FastPOS is open-source point of sale software for retail stores. Manage checkout, inventory and sales reports in your browser with either hosting option.</p>
     <section>
         <h2>Cloud hosting with Glofora</h2>
         <p>Tell us what you sell, how many checkout counters you use and what a busy day looks like at your checkout. Whether you run a single counter or manage several locations, we’ll help you choose a cloud hosting plan that fits your store.</p>

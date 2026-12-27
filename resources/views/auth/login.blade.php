@@ -3,16 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FastPOS — Retail point of sale | Sign in</title>
-    <x-public-info :canonical="url('/')" :description="App\Support\FastPosInfo::DESCRIPTION" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <x-public-info title="FastPOS | Open-Source Retail POS Software for Stores" :canonical="url('/')" :description="App\Support\FastPosInfo::DESCRIPTION" />
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         :root {
-            --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
             --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
             --color-bg-deep:       #0f0f10;
             --color-bg:            #141415;
@@ -22,11 +18,11 @@
             --color-border-strong: rgba(237, 237, 237, 0.16);
             --color-text:          #ededed;
             --color-text-secondary:#a1a1a6;
-            --color-muted:         #7a7a80;
+            --color-muted:         #a1a1a6;
             --color-accent:        #10b981;
             --color-accent-text:   #34d399;
             --color-accent-soft:   rgba(16, 185, 129, 0.12);
-            --color-danger:        #e5484d;
+            --color-danger:        #ff8589;
         }
         body {
             font-family: var(--font-sans);
@@ -143,6 +139,11 @@
         }
         .register-row a:hover { text-decoration: underline; }
 
+        .overview { margin-top: 24px; font-size: 13px; color: var(--color-text-secondary); }
+        .overview h2 { font-size: 15px; color: var(--color-text); }
+        .overview p { margin: 6px 0 10px; }
+        .overview a { color: var(--color-accent-text); text-underline-offset: 3px; }
+        @media (max-width: 420px) { .login-card { padding: 22px; } }
         .public-links {
             margin-top: 22px;
             padding-top: 16px;
@@ -154,7 +155,7 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 6px 14px;
+            gap: 10px 16px;
             margin-bottom: 10px;
         }
         .public-links a { color: var(--color-text-secondary); text-decoration: none; }
@@ -162,7 +163,7 @@
     </style>
 </head>
 <body>
-    <div class="login-card">
+    <main class="login-card">
         <div class="brand-row">
             <span class="brand-mark" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -170,7 +171,7 @@
                     <path d="M7 20h10M9 16v4M15 16v4"/>
                 </svg>
             </span>
-            <h1 class="logo">FastPOS<x-screen-reader-text> — Sign in</x-screen-reader-text></h1>
+            <h1 class="logo">FastPOS<x-screen-reader-text> — Retail POS software and store sign in</x-screen-reader-text></h1>
         </div>
         <div class="tagline">Sign in to your store register</div>
 
@@ -203,7 +204,12 @@
             <a href="/register-store">Register your store</a>
         </div>
 
+        <section class="overview">
+            <h2>Open-source POS for retail stores</h2>
+            <p>Scan barcodes at checkout, share digital receipts and track stock as you sell. At the end of each shift, review sales in your browser.</p>
+            <a href="{{ url('/pricing') }}">Compare cloud hosting and free self-hosting</a>
+        </section>
         <x-public-links />
-    </div>
+    </main>
 </body>
 </html>

@@ -1,4 +1,11 @@
-@props(['canonical', 'description'])
+@props(['canonical', 'description', 'title'])
+<title>{{ $title }}</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FastPOS">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ $canonical }}">
+<meta name="twitter:card" content="summary">
 <meta name="description" content="{{ $description }}">
 <link rel="canonical" href="{{ $canonical }}">
 <link rel="alternate" type="text/markdown" href="{{ url('/llms.txt') }}">

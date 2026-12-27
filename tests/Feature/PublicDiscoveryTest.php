@@ -15,7 +15,11 @@ class PublicDiscoveryTest extends TestCase
         $this->assertSame([url('/'), url('/register-store'), url('/pricing')], $locations);
         foreach ($locations as $url) {
             $html = $this->get($url)->assertOk()->assertSee('name="description"', false)
+                ->assertSee('<title>', false)
                 ->assertSee('rel="canonical"', false)->assertSee('navigator.modelContext.registerTool', false)
+                ->assertSee('property="og:title"', false)->assertSee('property="og:description"', false)
+                ->assertSee('property="og:url" content="'.$url.'"', false)
+                ->assertDontSee('fonts.googleapis.com')->assertDontSee('fonts.gstatic.com')
                 ->getContent();
             $this->assertSame(1, preg_match_all('/<h1\b/i', $html));
             preg_match('~<script type="application/ld\+json">(.*?)</script>~s', $html, $match);
