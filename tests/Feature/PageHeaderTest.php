@@ -36,6 +36,7 @@ class PageHeaderTest extends TestCase
             $this->get($path)->assertOk()->assertSee('<header class="site-head">', false);
         }
         $this->get('/pos')->assertOk()->assertSee('class="pos-topbar"', false)
-            ->assertDontSee('site-head')->assertSee('href="'.route('shift.index').'"', false);
+            ->assertDontSee('<header class="site-head">', false)->assertSee('popovertarget="register-account"', false)
+            ->assertSee('href="'.route('shift.index').'"', false);
     }
 }

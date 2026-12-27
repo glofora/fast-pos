@@ -6,11 +6,9 @@
     <meta name="description" content="FastPOS — Point of Sale and Inventory Back-Office">
     <title>FastPOS — {{ $title ?? 'Dashboard' }}</title>
     <script>
-        if (localStorage.getItem('theme') === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-            document.documentElement.classList.add('light');
-        } else {
-            document.documentElement.classList.remove('light');
-        }
+        try {
+            document.documentElement.classList.toggle('dark', localStorage.getItem('pos_theme') === 'dark');
+        } catch {}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,58 +21,17 @@
             --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
             --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-            /* Graphite Dark Ramp */
-            --color-bg-deep:       #0f0f10;
-            --color-bg:            #141415;
-            --color-surface:       #19191b;
-            --color-surface2:      #232325;
-            --color-border:        rgba(237, 237, 237, 0.08);
-            --color-border-strong: rgba(237, 237, 237, 0.16);
-            --color-text:          #ededed;
-            --color-text-secondary:#a1a1a6;
-            --color-muted:         #7a7a80;
-
-            /* Till Emerald Accent & Warm Brass Signal */
-            --color-accent:        #10b981;
-            --color-accent-hov:    #34d399;
-            --color-accent-ink:    #071a12;
-            --color-accent-text:   #34d399;
-            --color-accent-soft:   rgba(16, 185, 129, 0.12);
-
-            --color-success:       #4cc38a;
-            --color-warning:       #f59e0b;
-            --color-danger:        #e5484d;
-            --color-row-hover:     rgba(237, 237, 237, 0.03);
         }
-        html.light {
-            --color-bg-deep:       #f4f4f5;
-            --color-bg:            #fafafa;
-            --color-surface:       #ffffff;
-            --color-surface2:      #f4f4f5;
-            --color-border:        rgba(23, 23, 23, 0.09);
-            --color-border-strong: rgba(23, 23, 23, 0.18);
-            --color-text:          #171717;
-            --color-text-secondary:#525252;
-            --color-muted:         #6e6e73;
-
-            --color-accent:        #047857;
-            --color-accent-hov:    #065f46;
-            --color-accent-ink:    #ffffff;
-            --color-accent-text:   #047857;
-            --color-accent-soft:   rgba(4, 120, 87, 0.09);
-
-            --color-success:       #16a34a;
-            --color-warning:       #b45309;
-            --color-danger:        #dc2626;
-            --color-row-hover:     rgba(23, 23, 23, 0.03);
-        }
-
+        @include('layouts.register-colors')
         body {
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
             font-family: var(--font-sans);
             background: var(--color-bg);
             color: var(--color-text);
             margin: 0;
-            min-height: 100vh;
+
             display: flex;
             font-size: 14px;
             line-height: 1.5;
@@ -145,7 +102,7 @@
             height: 22px;
             border-radius: 6px;
             background: var(--color-accent-soft);
-            border: 1px solid rgba(16, 185, 129, 0.28);
+            border: 1px solid var(--color-accent-border);
             color: var(--color-accent-text);
             display: inline-flex;
             align-items: center;
@@ -195,7 +152,7 @@
             font-weight: 500;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
-        html.light .nav-link.active {
+        html:not(.dark) .nav-link.active {
             background: var(--color-surface);
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
         }
@@ -237,7 +194,7 @@
             border-color: var(--color-border);
             font-weight: 500;
         }
-        html.light .nav-sub-link.active {
+        html:not(.dark) .nav-sub-link.active {
             background: var(--color-surface);
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
         }
@@ -268,9 +225,6 @@
             overflow: hidden;
         }
         .main-wrapper .site-bar { max-width: none; padding-inline: 24px; }
-        .site-bar #sidebar-toggle, .site-bar #theme-toggle { color: #c3cad0; }
-        .site-bar #theme-toggle:hover { background: #293035; }
-        .site-bar .topbar-user-date { color: #a4adb6 !important; }
         .topbar-user {
             margin-left: auto;
             flex: none;
@@ -305,7 +259,7 @@
         }
         .badge-admin {
             background: var(--color-accent-soft);
-            border-color: rgba(16, 185, 129, 0.24);
+            border-color: var(--color-accent-border);
             color: var(--color-accent-text);
         }
         .badge-superadmin {
@@ -315,7 +269,7 @@
         }
         .badge-cashier {
             background: var(--color-accent-soft);
-            border-color: rgba(16, 185, 129, 0.24);
+            border-color: var(--color-accent-border);
             color: var(--color-accent-text);
         }
         .badge-success {
@@ -341,7 +295,7 @@
             border-radius: 12px;
             padding: 20px;
         }
-        html.light .card {
+        html:not(.dark) .card {
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
         }
 
@@ -765,13 +719,36 @@
         }
     </style>
     @include('layouts.header-styles')
+    @include('layouts.register-shell')
+    <style>
+        .sidebar { height:100dvh; }
+        .sidebar, .sidebar-footer { background:var(--color-surface); }
+        .sidebar-nav, .main-content { min-height:0; overscroll-behavior:contain; }
+        .main-wrapper .site-head { z-index:90; }
+        .sidebar-nav :is(.nav-link,.nav-sub-link).active {
+            background:var(--color-accent-soft); border-color:var(--color-accent-border);
+            color:var(--color-accent-text); box-shadow:none;
+        }
+        #sidebar-close { margin-left:auto; font-size:20px; }
+        @media(min-width:992px) { #sidebar-close, #sidebar-toggle { display:none; } }
+        @media(max-width:991px) {
+            .sidebar-nav :is(.nav-link,.nav-sub-link) { min-height:40px; }
+            .sidebar:not(.active) { visibility:hidden; }
+            .sidebar.active { box-shadow:var(--shadow-modal); }
+        }
+        @media (max-height:400px) {
+            .sidebar { overflow-y:auto; }
+            .sidebar-nav { flex:none; }
+        }
+        @media print { body { height:auto; overflow:visible; } .main-wrapper, .main-content { overflow:visible; } }
+    </style>
 </head>
 <body>
 
 <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
 {{-- SIDEBAR --}}
-<aside class="sidebar">
+<aside class="sidebar" id="admin-navigation" aria-label="Store navigation">
     <div class="sidebar-brand">
         <a href="{{ route('dashboard') }}" class="sidebar-logo">
             <span class="sidebar-mark" aria-hidden="true">
@@ -783,6 +760,7 @@
             <span>FastPOS</span>
         </a>
         <x-source-link />
+        <button type="button" id="sidebar-close" aria-label="Close navigation">&times;</button>
     </div>
     <nav class="sidebar-nav">
         @if (auth()->user()->role === 'superadmin')
@@ -866,19 +844,7 @@
         @endif
     </nav>
     <div class="sidebar-footer">
-        <div style="font-weight:500; color: var(--color-text);">{{ auth()->user()->name }}</div>
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
-            @if (auth()->user()->role === 'superadmin')
-                <span class="badge badge-superadmin">Super admin</span>
-            @else
-                <span class="badge badge-admin">Admin</span>
-            @endif
-            @include('layouts.demo-switch')
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" style="background:none;border:none;color:var(--color-muted);cursor:pointer;font-size:12px;font-family:inherit;">Sign out</button>
-            </form>
-        </div>
+        @include('layouts.account-actions')
     </div>
 </aside>
 
@@ -886,7 +852,7 @@
 <div class="main-wrapper">
     <x-page-header :label="$title ?? str(request()->route()->getName())->after('admin.')->replace(['.', '-'], ' ')->title()">
         <x-slot:leading>
-            <button id="sidebar-toggle" style="background: none; border: none; cursor: pointer; display: none; align-items: center; justify-content: center; padding: 4px;" aria-label="Open navigation">
+            <button id="sidebar-toggle" aria-expanded="false" aria-controls="admin-navigation" aria-label="Open navigation">
                 <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="width: 18px; height: 18px;"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
         </x-slot:leading>
@@ -1195,28 +1161,33 @@
         }, 1600);
     });
 
-    window.addEventListener('click', function(e) {
-        const toggleBtn = e.target.closest('#sidebar-toggle');
-        const backdrop = e.target.closest('#sidebar-backdrop');
-        const sidebar = document.querySelector('.sidebar');
-        const backdropEl = document.getElementById('sidebar-backdrop');
-        const navLink = e.target.closest('.nav-link, .nav-sub-link');
-
-        if (toggleBtn && sidebar && backdropEl) {
-            sidebar.classList.add('active');
-            backdropEl.classList.add('active');
-        } else if ((backdrop || navLink) && sidebar && backdropEl) {
-            sidebar.classList.remove('active');
-            backdropEl.classList.remove('active');
-        }
-    }, true);
+    const drawer = document.getElementById('admin-navigation');
+    const toggle = document.getElementById('sidebar-toggle');
+    const close = document.getElementById('sidebar-close');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const mobile = matchMedia('(max-width: 991px)');
+    function setDrawer(open) {
+        drawer.classList.toggle('active', open);
+        backdrop.classList.toggle('active', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        document.querySelector('.main-wrapper').inert = open;
+        if (open) close.focus();
+        else if (mobile.matches) toggle.focus();
+    }
+    toggle.addEventListener('click', () => setDrawer(true));
+    close.addEventListener('click', () => setDrawer(false));
+    backdrop.addEventListener('click', () => setDrawer(false));
+    mobile.addEventListener('change', () => setDrawer(false));
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && drawer.classList.contains('active')) setDrawer(false);
+    });
 
     const themeToggleBtn = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
 
     function updateIcons() {
-        if (document.documentElement.classList.contains('light')) {
+        if (!document.documentElement.classList.contains('dark')) {
             if (darkIcon) darkIcon.style.display = 'block';
             if (lightIcon) lightIcon.style.display = 'none';
         } else {
@@ -1229,13 +1200,8 @@
 
     if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', function() {
-            if (document.documentElement.classList.contains('light')) {
-                document.documentElement.classList.remove('light');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                document.documentElement.classList.add('light');
-                localStorage.setItem('theme', 'light');
-            }
+            const dark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('pos_theme', dark ? 'dark' : 'light'); } catch {}
             updateIcons();
         });
     }

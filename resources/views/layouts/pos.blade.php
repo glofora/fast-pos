@@ -321,8 +321,6 @@
         @include('layouts.header-styles')
         <style>
             .site-bar .pos-topbar-links { margin-left: auto; flex: none; }
-            .site-bar .topbar-username { max-width: 18vw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #c3cad0 !important; }
-            .site-bar .topbar-link { background: #1a1e21; color: #ededed; border-color: #343b40; }
             .pos-main { overflow-y: auto; }
             @media (max-width: 420px) {
                 .site-bar { padding-inline: 8px; gap: 4px; }
@@ -331,6 +329,7 @@
             }
         </style>
     @endif
+    @include('layouts.register-shell')
 </head>
 <body>
 @if(request()->routeIs('shift.index'))
