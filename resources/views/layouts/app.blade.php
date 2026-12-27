@@ -7,12 +7,12 @@
 
         <title>{{ config('app.name', 'Laravel') }}</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @php($hasBuild = is_file(public_path('build/manifest.json')) || is_file(public_path('hot')))
+        @if ($hasBuild)
+            @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @else
+            @include('layouts.account-styles')
+        @endif
         @include('layouts.header-styles')
     </head>
     <body class="font-sans antialiased">
@@ -33,5 +33,8 @@
                 {{ $slot }}
             </main>
         </div>
+        @unless ($hasBuild)
+            @livewireScripts
+        @endunless
     </body>
 </html>

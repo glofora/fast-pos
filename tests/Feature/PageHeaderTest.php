@@ -10,6 +10,15 @@ class PageHeaderTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_account_headers_work_without_a_frontend_build(): void
+    {
+        $this->app->usePublicPath(storage_path('framework/testing/no-build'));
+        $this->get('/forgot-password')->assertOk()->assertSee('site-head')->assertSee('name="email"', false);
+        $this->seed();
+        $this->actingAs(User::where('role', 'admin')->firstOrFail())
+            ->get('/profile')->assertOk()->assertSee('site-head')->assertSee('data-update-uri=', false);
+    }
+
     public function test_shared_header_is_used_outside_checkout(): void
     {
         $this->withoutVite();
