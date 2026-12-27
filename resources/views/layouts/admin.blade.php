@@ -120,7 +120,7 @@
             top: 0;
             z-index: 100;
         }
-        .sidebar-logo {
+        .sidebar-brand {
             height: 56px;
             padding: 0 16px;
             display: flex;
@@ -132,6 +132,12 @@
             color: var(--color-text);
             border-bottom: 1px solid var(--color-border);
             flex-shrink: 0;
+        }
+        .sidebar-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: inherit;
+            color: inherit;
             text-decoration: none;
         }
         .sidebar-mark {
@@ -774,15 +780,18 @@
 
 {{-- SIDEBAR --}}
 <aside class="sidebar">
-    <a href="{{ route('dashboard') }}" class="sidebar-logo">
-        <span class="sidebar-mark" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="12" rx="2"/>
-                <path d="M7 20h10M9 16v4M15 16v4"/>
-            </svg>
-        </span>
-        <span>FastPOS</span>
-    </a>
+    <div class="sidebar-brand">
+        <a href="{{ route('dashboard') }}" class="sidebar-logo">
+            <span class="sidebar-mark" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="12" rx="2"/>
+                    <path d="M7 20h10M9 16v4M15 16v4"/>
+                </svg>
+            </span>
+            <span>FastPOS</span>
+        </a>
+        <x-source-link />
+    </div>
     <nav class="sidebar-nav">
         @if (auth()->user()->role === 'superadmin')
             <div class="nav-section">Platform</div>

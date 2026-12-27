@@ -181,7 +181,6 @@
                 </svg>
             </span>
             <span class="logo">FastPOS</span>
-            <x-source-link />
         </div>
         <div class="tagline">Sign in to your store register</div>
 
