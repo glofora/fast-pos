@@ -16,16 +16,17 @@ final class FastPosInfo
         'Privacy' => 'https://glofora.com/privacy-policy.php',
     ];
 
-    public const STORE_MONTHLY_USD = 49;
+    public const SETUP = 'https://github.com/glofora/fast-pos#self-hosting';
 
-    public const PRICING = 'Glofora hosted plans: Starter is free. Store starts at $'.self::STORE_MONTHLY_USD.' USD per month.';
+    public const PRICING = 'Run open-source FastPOS on your own server for free. Contact Glofora to discuss hosting plans or additional storage.';
 
     public static function markdown(): string
     {
         $links = [
             'Sign in' => url('/login'),
             'Register a store' => url('/register-store'),
-            'Hosted pricing' => url('/pricing'),
+            'Hosting options' => url('/pricing'),
+            'Self-hosting guide' => self::SETUP,
             ...self::LINKS,
             'Email Glofora' => 'mailto:'.self::EMAIL,
         ];
@@ -75,14 +76,7 @@ final class FastPosInfo
                     'operatingSystem' => 'Web browser',
                     'url' => url('/'),
                     'publisher' => ['@id' => $publisher],
-                    'offers' => [
-                        ['@type' => 'Offer', 'name' => 'Hosted Starter', 'price' => 0, 'priceCurrency' => 'USD', 'url' => url('/pricing')],
-                        ['@type' => 'Offer', 'name' => 'Hosted Store', 'url' => url('/pricing'),
-                            'priceSpecification' => [
-                                '@type' => 'UnitPriceSpecification', 'minPrice' => self::STORE_MONTHLY_USD,
-                                'priceCurrency' => 'USD', 'unitText' => 'month',
-                            ]],
-                    ],
+                    'installUrl' => self::SETUP,
                 ],
             ],
         ];
@@ -92,7 +86,7 @@ final class FastPosInfo
     {
         return [
             'name' => 'fastpos_public_info',
-            'description' => 'Get public FastPOS features, hosted pricing, registration and support links. No access to store records.',
+            'description' => 'Get public FastPOS features, hosting options, registration and support links. No access to store records.',
             'inputSchema' => ['type' => 'object', 'properties' => (object) [], 'additionalProperties' => false],
             'annotations' => ['readOnlyHint' => true, 'openWorldHint' => false],
         ];
