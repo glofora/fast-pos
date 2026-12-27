@@ -1,0 +1,55 @@
+# Disable directory browsing
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+# Block direct access to .env, hidden files, and sensitive files (even if mod_rewrite is disabled)
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "(?i)^(artisan|composer\.(json|lock)|package(-lock)?\.json|yarn\.lock|pnpm-lock\.yaml|phpunit\.xml(\.dist)?|vite\.config\.(js|ts)|tailwind\.config\.(js|ts)|postcss\.config\.(js|ts)|webpack\.mix\.js|README\.md|CHANGELOG\.md|LICENSE|server\.php|test_auth.*\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "(?i)\.(env|log|sql|sqlite|sqlite3|db|bak|old|orig|save|swp|swo|tmp|zip|tar|gz|rar|sh|bat|ps1|ini|conf|key|pem)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block access to hidden files and directories (except .well-known for SSL/verification)
+    RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+
+    # Block direct access to sensitive application directories
+    RewriteRule ^(app|bootstrap|config|database|node_modules|resources|routes|tests|vendor)(/|$) - [F,L]
+    RewriteRule ^storage/(app|framework|logs)(/|$) - [F,L]
+
+    # Block direct access to sensitive root files
+    RewriteRule ^(artisan|composer\.(json|lock)|package(-lock)?\.json|yarn\.lock|pnpm-lock\.yaml|phpunit\.xml(\.dist)?|vite\.config\.(js|ts)|tailwind\.config\.(js|ts)|postcss\.config\.(js|ts)|webpack\.mix\.js|README\.md|test\.zip|test_auth.*\.php)$ - [F,L]
+
+    # Do not rewrite requests already targeting the public directory
+    RewriteRule ^public(/|$) - [L]
+
+    # Route all requests to the public directory (works in root domains and subdirectories)
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
