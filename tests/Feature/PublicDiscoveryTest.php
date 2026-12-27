@@ -31,7 +31,7 @@ class PublicDiscoveryTest extends TestCase
 
     public function test_public_guide_links_and_screenshots(): void
     {
-        $this->get('/login')->assertSeeInOrder(['Pricing</a>', 'href="'.url('/docs').'">Docs</a>'], false);
+        $this->get('/login')->assertSeeInOrder(['Register your store', '</main>', '<footer', 'Pricing</a>', 'href="'.url('/docs').'">Docs</a>'], false);
         $html = $this->get('/docs')->assertOk()->assertSeeText('FastPOS user guide')
             ->assertSeeText('cashier@pos.test')->assertDontSee('../README.md')->getContent();
         preg_match_all('/href="#([^"]+)"/', $html, $anchors);

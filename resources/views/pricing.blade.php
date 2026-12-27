@@ -23,7 +23,7 @@
 <main>
     <a href="{{ url('/') }}">← FastPOS sign in</a>
     <h1>FastPOS pricing and hosting</h1>
-    <p>FastPOS is open-source point of sale software for retail stores. Manage checkout, inventory and sales reports in your browser with either hosting option.</p>
+    <p>FastPOS is open-source point of sale software for retail stores. With either hosting option, you can scan barcodes at checkout, share digital receipts, track stock and review shift sales in your browser.</p>
     <section>
         <h2>Cloud hosting with Glofora</h2>
         <p>Tell us what you sell, how many checkout counters you use and what a busy day looks like at your checkout. Whether you run a single counter or manage several locations, we’ll help you choose a cloud hosting plan that fits your store.</p>

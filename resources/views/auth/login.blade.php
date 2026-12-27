@@ -29,15 +29,18 @@
             background: var(--color-bg);
             color: var(--color-text);
             min-height: 100vh;
+            min-height: 100svh;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
+            gap: 32px;
             padding: 24px 16px;
             font-size: 14px;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
         }
         .login-card {
+            margin-block: auto;
             background: var(--color-surface);
             border: 1px solid var(--color-border);
             border-radius: 16px;
@@ -139,26 +142,22 @@
         }
         .register-row a:hover { text-decoration: underline; }
 
-        .overview { margin-top: 24px; font-size: 13px; color: var(--color-text-secondary); }
-        .overview h2 { font-size: 15px; color: var(--color-text); }
-        .overview p { margin: 6px 0 10px; }
-        .overview a { color: var(--color-accent-text); text-underline-offset: 3px; }
         @media (max-width: 420px) { .login-card { padding: 22px; } }
         .public-links {
-            margin-top: 22px;
-            padding-top: 16px;
-            border-top: 1px solid var(--color-border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px 20px;
             font-size: 12px;
-            text-align: center;
         }
         .public-links nav {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 10px 16px;
-            margin-bottom: 10px;
+            gap: 4px 18px;
         }
-        .public-links a { color: var(--color-text-secondary); text-decoration: none; }
+        .public-links a { padding-block: 5px; color: var(--color-text-secondary); text-decoration: none; }
         .public-links a:hover, .public-links a:focus-visible { color: var(--color-accent-text); text-decoration: underline; }
     </style>
 </head>
@@ -204,12 +203,7 @@
             <a href="/register-store">Register your store</a>
         </div>
 
-        <section class="overview">
-            <h2>Open-source POS for retail stores</h2>
-            <p>Scan barcodes at checkout, share digital receipts and track stock as you sell. At the end of each shift, review sales in your browser.</p>
-            <a href="{{ url('/pricing') }}">Compare cloud hosting and free self-hosting</a>
-        </section>
-        <x-public-links />
     </main>
+    <x-public-links />
 </body>
 </html>
