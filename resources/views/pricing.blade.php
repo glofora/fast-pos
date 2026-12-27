@@ -6,22 +6,24 @@
     <x-public-info title="FastPOS Pricing | Cloud Hosting and Free Self-Hosting" :canonical="url('/pricing')" :description="App\Support\FastPosInfo::PRICING" />
     <style>
         * { box-sizing: border-box; }
-        body { background: #141415; color: #ededed; font: 16px/1.6 system-ui, sans-serif; margin: 0; }
+        body { background: var(--color-bg); color: var(--color-text); font: 16px/1.6 system-ui, sans-serif; margin: 0; }
         main { max-width: 720px; margin: 0 auto; padding: clamp(32px, 10vh, 100px) 24px; }
-        a { color: #6ee7b7; text-underline-offset: 4px; }
+        a { color: var(--color-accent-text); text-underline-offset: 4px; }
         h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; letter-spacing: -.04em; }
-        p { color: #b9b9bf; margin: 8px 0 16px; }
-        section { margin-top: 16px; padding: 22px; background: #1c1c1f; border-radius: 12px; border: 1px solid #343438; }
+        p { color: var(--color-text-secondary); margin: 8px 0 16px; }
+        section { margin-top: 16px; padding: 22px; background: var(--color-surface); border-radius: 12px; border: 1px solid var(--color-border); }
         h2 { margin: 0; font-size: 20px; }
         nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-        footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid #343438; font-size: 14px; }
-        footer a { color: #b9b9bf; }
+        footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--color-border); font-size: 14px; }
+        footer a { color: var(--color-text-secondary); }
         footer nav { margin-bottom: 8px; }
     </style>
     @include('layouts.header-styles')
+    @include('layouts.public-theme')
 </head>
 <body>
 <x-page-header label="Pricing">
+    <x-theme-switch />
     <a class="site-action" href="{{ url('/') }}">Sign in →</a>
 </x-page-header>
 <main>
