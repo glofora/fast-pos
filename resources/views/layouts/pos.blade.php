@@ -364,6 +364,12 @@
             .topbar-link { font-size: 12px !important; padding: 0 8px !important; height: 28px !important; }
             .topbar-username { display: none !important; }
         }
+        @media (max-width: 390px) {
+            .pos-topbar { padding: 0 6px !important; }
+            .pos-brand, .pos-topbar-links { gap: 4px !important; }
+            .topbar-link { padding: 0 5px !important; white-space: nowrap; }
+            .topbar-admin svg { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -376,11 +382,12 @@
             </svg>
         </span>
         <span>FastPOS</span>
+        <x-source-link />
     </span>
     <div class="pos-topbar-links">
         @auth
             @if(auth()->user()->isAdmin())
-                <a href="{{ route('admin.dashboard') }}" class="topbar-link">
+                <a href="{{ route('admin.dashboard') }}" class="topbar-link topbar-admin">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
                     Admin
                 </a>
