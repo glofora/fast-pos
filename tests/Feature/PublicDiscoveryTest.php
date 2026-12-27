@@ -30,12 +30,12 @@ class PublicDiscoveryTest extends TestCase
         $this->get('/')->assertHeader('Link')->assertSee('mailto:info@glofora.com')
             ->assertSee('Terms')->assertSee('Pricing')->assertDontSee('admin@pos.test');
         $this->get('/login')->assertDontSee('View FastPOS source on GitHub');
-        $this->get('/pricing')->assertSeeText('Self-host for free')->assertSeeText('Hosting and extra storage')
+        $this->get('/pricing')->assertSeeText('Self-host for free')->assertSeeText('Cloud hosting with Glofora')
             ->assertSee('https://github.com/glofora/fast-pos#self-hosting')->assertSee('https://glofora.com/contact-us.php')
             ->assertDontSee('$49')->assertDontSee('priceCurrency');
         $markdown = $this->get('/', ['Accept' => 'text/markdown'])->assertOk()
             ->assertHeader('Content-Type', 'text/markdown; charset=utf-8')
-            ->assertSee('additional storage')->assertDontSee('USD')->assertDontSee('_token')->assertDontSee('<form', false)->assertSee('# FastPOS');
+            ->assertSee('cloud hosting and extra storage')->assertDontSee('USD')->assertDontSee('_token')->assertDontSee('<form', false)->assertSee('# FastPOS');
         $this->assertSame($markdown->getContent(), $this->get('/llms.txt')->assertOk()->getContent());
         $this->get('/', ['Accept' => 'text/html, text/markdown;q=0.5'])->assertSee('<form', false);
     }

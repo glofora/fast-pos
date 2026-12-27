@@ -25,9 +25,9 @@
     <a href="{{ url('/') }}">← FastPOS sign in</a>
     <h1>FastPOS pricing and hosting</h1>
     <section>
-        <h2>Hosting and extra storage</h2>
-        <p>Want Glofora to host FastPOS for you? Tell us about your store and how much storage you need. We’ll help you choose a hosting plan or add storage to your current plan.</p>
-        <a href="{{ App\Support\FastPosInfo::LINKS['Contact'] }}">Discuss hosting and storage with Glofora</a>
+        <h2>Cloud hosting with Glofora</h2>
+        <p>Tell us about your store and how you run it. We’ll help you choose a hosting plan, set up FastPOS in the cloud and add storage as your store grows.</p>
+        <a href="{{ App\Support\FastPosInfo::LINKS['Contact'] }}">Talk to us about your store</a>
     </section>
     <section>
         <h2>Self-host for free</h2>

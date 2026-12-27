@@ -18,7 +18,7 @@ final class FastPosInfo
 
     public const SETUP = 'https://github.com/glofora/fast-pos#self-hosting';
 
-    public const PRICING = 'Run open-source FastPOS on your own server for free. Contact Glofora to discuss hosting plans or additional storage.';
+    public const PRICING = 'Run open-source FastPOS on your own server for free. Talk to Glofora about your store for help with cloud hosting and extra storage.';
 
     public static function markdown(): string
     {
