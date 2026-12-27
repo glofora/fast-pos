@@ -4,36 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <x-public-info title="FastPOS User Guide | Retail POS Documentation" :canonical="url('/docs')" description="Learn how to set up FastPOS, try the local demo, manage inventory, run checkout, issue receipts and review sales and shifts." />
-    <style>
-        * { box-sizing: border-box; }
-        body { margin: 0; background: #141415; color: #d2d2d7; font: 16px/1.65 system-ui, sans-serif; }
-        main { max-width: 860px; margin: auto; padding: 40px clamp(16px, 4vw, 32px); overflow-wrap: anywhere; }
-        a { color: #6ee7b7; text-underline-offset: 4px; }
-        a:hover { color: white; }
-        h1, h2, h3, strong { color: #fafafa; }
-        h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; letter-spacing: -.04em; }
-        h2 { margin-top: 2em; padding-top: 1em; border-top: 1px solid #39393e; scroll-margin-top: 12px; }
-        h1 + p { line-height: 2.1; font-size: 15px; }
-        ol, ul { padding-left: 1.4em; }
-        li + li { margin-top: .6em; }
-        img { display: block; width: 100%; height: auto; border-radius: 10px; }
-        code { font-size: .92em; color: #c5f5e0; }
-        pre { background: #202023; padding: 16px; border-radius: 10px; white-space: pre-wrap; }
-        table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 15px; }
-        th, td { text-align: left; padding: 12px; border: 1px solid #39393e; vertical-align: top; }
-        th { color: white; background: #232325; }
-        td:first-child { min-width: 7em; }
-        td code { white-space: nowrap; }
-        footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid #39393e; font-size: 14px; }
-        nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 10px; }
-    </style>
+    @include('docs.styles')
 </head>
-<body>
-<main id="top">
-    <a href="{{ url('/') }}">← FastPOS sign in</a>
-    <article>{!! $guide !!}</article>
-    <a href="#top">Back to top ↑</a>
-    <x-public-links />
-</main>
+<body id="top">
+<header>
+    <div class="bar">
+        <a class="brand" href="{{ url('/') }}">
+            <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+                <rect width="32" height="32" rx="8" fill="#55e5ae"/>
+                <path d="M7 8h18v13H7zM12 25h8M16 21v4M11 12h6" fill="none" stroke="#10251e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>FastPOS
+        </a>
+        <span class="divider">/</span><span class="label">Docs</span>
+        <button id="search" hidden aria-label="Search documentation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <span>Search the guide</span><kbd>/</kbd>
+        </button>
+        <a class="signin" href="{{ url('/') }}">Sign in <span aria-hidden="true">→</span></a>
+    </div>
+</header>
+<div class="layout">
+    <aside>
+        <details id="menu" open>
+            <summary>Browse documentation</summary>
+            <nav aria-label="Guide chapters">
+                <h2>Getting started</h2>
+                <a href="#top" aria-current="location">Overview</a>
+                @foreach ($sections as $id => $title)
+                    @if ($id === 'products-and-stock')
+                        <h2>Store operations</h2>
+                    @elseif ($id === 'platform-administration')
+                        <h2>Administration</h2>
+                    @endif
+                    <a href="#{{ $id }}">{{ $title }}</a>
+                @endforeach
+            </nav>
+        </details>
+    </aside>
+    <main>
+        <div class="eyebrow">Documentation <span>/</span> User guide</div>
+        <article>
+            {!! $intro !!}
+            <nav class="quick" aria-label="Quick start">
+                @foreach (['local-demo' => ['Try the demo', 'Local setup and logins', 'M3 4h18v13H3zM8 21h8M12 17v4'], 'store-setup' => ['Set up a store', 'Taxes, staff and printing', 'M4 10v11h16V10M2 10l3-7h14l3 7M2 10h20M9 21v-6h6v6'], 'checkout' => ['Make a sale', 'Checkout and receipts', 'M5 3h14v18l-4-2-3 2-3-2-4 2zM9 8h6M9 12h4']] as $id => [$title, $text, $icon])
+                    <a href="#{{ $id }}">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ $icon }}"/></svg>
+                        <strong>{{ $title }}</strong>{{ $text }}
+                    </a>
+                @endforeach
+            </nav>
+            {!! $body !!}
+        </article>
+        <a href="#top">Back to top ↑</a>
+        <x-public-links />
+    </main>
+</div>
+<dialog aria-label="Search the guide">
+    <form method="dialog">
+        <input type="search" aria-label="Search documentation" placeholder="Search features, shortcuts or setup…" autocomplete="off" autofocus>
+        <button>Close</button>
+    </form>
+    <div id="results"></div>
+</dialog>
+@include('docs.scripts')
 </body>
 </html>

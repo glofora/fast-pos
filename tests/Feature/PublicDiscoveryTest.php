@@ -53,6 +53,8 @@ class PublicDiscoveryTest extends TestCase
         $this->get('/login')->assertSeeInOrder(['Register your store', '</main>', '<footer', 'Pricing</a>', 'href="'.url('/docs').'">Docs</a>'], false);
         $html = $this->get('/docs')->assertOk()->assertSeeText('FastPOS user guide')
             ->assertSeeText('cashier@pos.test')->assertDontSee('../README.md')->getContent();
+        $this->assertStringContainsString('aria-label="Guide chapters"', $html);
+        $this->assertStringContainsString('aria-label="Search documentation"', $html);
         preg_match_all('/href="#([^"]+)"/', $html, $anchors);
         $this->assertContains('local-demo', $anchors[1]);
         foreach ($anchors[1] as $anchor) {

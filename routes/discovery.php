@@ -22,7 +22,22 @@ Route::get('/docs', function () {
         'external_link' => ['internal_hosts' => [request()->getHost()], 'open_in_new_window' => true],
     ], [new HeadingPermalinkExtension, new ExternalLinkExtension]);
 
-    return view('docs', ['guide' => str_replace('<img ', '<img loading="lazy" decoding="async" ', $guide)]);
+    // Use the rendered heading IDs so navigation stays aligned with the Markdown.
+    preg_match_all('/<h2 id="([^"]+)">([^<]+)<\/h2>/', $guide, $headings);
+    $sections = array_combine($headings[1], $headings[2]);
+    // Replace the GitHub guide's inline contents with the website sidebar.
+    $guide = preg_replace('~<p><a href="#local-demo">.*?</p>~', '', $guide, 1);
+    [$intro, $body] = explode('<h2 ', $guide, 2);
+
+    return view('docs', [
+        'sections' => $sections,
+        'intro' => $intro,
+        'body' => '<h2 '.str_replace(
+            ['<img ', '<table>', '</table>'],
+            ['<img loading="lazy" decoding="async" ', '<div class="table-wrap"><table>', '</table></div>'],
+            $body
+        ),
+    ]);
 })->name('docs');
 
 Route::get('/docs/images/{image}.png', function (string $image) {
