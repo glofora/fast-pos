@@ -18,9 +18,13 @@ use App\Livewire\ShiftManagement;
 use App\Livewire\RegisterStore;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\DemoController;
 
 // ─── Guest Routes (Breeze auth) ───
 require __DIR__.'/auth.php';
+
+Route::get('/demo', [DemoController::class, 'show'])->middleware('guest');
+Route::post('/demo', [DemoController::class, 'update'])->middleware(['guest', 'throttle:60,1']);
 
 Route::get('/', [AuthenticatedSessionController::class, 'home'])->name('dashboard');
 

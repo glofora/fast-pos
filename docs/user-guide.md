@@ -4,9 +4,24 @@
 
 FastPOS runs in your browser. Cashiers handle shifts and sales, store administrators manage one store, and platform administrators manage store access. Start with the cashier demo to make a sale, then sign in as the store administrator to see how it changed stock and sales.
 
+## Live demo
+
+Choose **Try Demo** on the sign-in page or [open the live demo](https://pos.glofora.com/demo). Select a role to fill the form, then choose **Sign in to demo**. Use these public credentials only on the demo page.
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@pos.test` | `FastPOS-Demo-Only-27` |
+| Cashier | `cashier@pos.test` | `FastPOS-Demo-Only-27` |
+
+1. As **Cashier**, open a shift, enter product quantities, select a sample customer and payment method, and complete the sale.
+2. Choose **Switch to admin** to review revenue, customer spending and remaining stock. Select **Add 10** to restock a product.
+3. Switch back to close the shift. **End demo** clears the sample store immediately. Otherwise it expires 30 minutes after starting.
+
+This browser-session simulation has no access to live accounts, payments or store records. Both roles share changes in the same session. For full features such as printing, staff settings and platform administration, use the separate local installation below.
+
 ## Local demo
 
-These example logins work **only after the setup below**. They are public examples for a disposable, local database. They do not grant access to [the hosted service](https://pos.glofora.com). Never use them for real stores or expose the demo to the internet.
+These local accounts require the setup below. The platform administrator login is local only. Never use these public examples for real stores or expose the local installation to the internet.
 
 | Role | Username (email) | Demo password | Sign in locally |
 | --- | --- | --- | --- |

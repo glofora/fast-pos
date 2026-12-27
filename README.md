@@ -20,6 +20,8 @@
 
 ## Documentation
 
+[Try the live demo](https://pos.glofora.com/demo) · [Admin and cashier credentials](docs/user-guide.md#live-demo)
+
 Read the [FastPOS user guide](docs/user-guide.md) for store setup, checkout, inventory, customer credit, loyalty, reporting and platform administration. The [local demo](docs/user-guide.md#local-demo) includes sample usernames and passwords for all three roles in a disposable installation.
 
 ## From barcode to receipt

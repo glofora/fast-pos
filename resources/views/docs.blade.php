@@ -38,7 +38,7 @@
         <article>
             {!! $intro !!}
             <nav class="quick" aria-label="Quick start">
-                @foreach (['local-demo' => ['Try the demo', 'Local setup and logins', 'M3 4h18v13H3zM8 21h8M12 17v4'], 'store-setup' => ['Set up a store', 'Taxes, staff and printing', 'M4 10v11h16V10M2 10l3-7h14l3 7M2 10h20M9 21v-6h6v6'], 'checkout' => ['Make a sale', 'Checkout and receipts', 'M5 3h14v18l-4-2-3 2-3-2-4 2zM9 8h6M9 12h4']] as $id => [$title, $text, $icon])
+                @foreach (['live-demo' => ['Try the demo', 'Admin and cashier logins', 'M3 4h18v13H3zM8 21h8M12 17v4'], 'store-setup' => ['Set up a store', 'Taxes, staff and printing', 'M4 10v11h16V10M2 10l3-7h14l3 7M2 10h20M9 21v-6h6v6'], 'checkout' => ['Make a sale', 'Checkout and receipts', 'M5 3h14v18l-4-2-3 2-3-2-4 2zM9 8h6M9 12h4']] as $id => [$title, $text, $icon])
                     <a href="#{{ $id }}">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ $icon }}"/></svg>
                         <strong>{{ $title }}</strong>{{ $text }}

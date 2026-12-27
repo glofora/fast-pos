@@ -168,6 +168,7 @@
         <div class="register-row">
             <span>New store?</span>
             <a href="/register-store">Register your store</a>
+            <span aria-hidden="true"> · </span><a href="{{ url('/demo') }}">Try Demo</a>
         </div>
 
     </main>
