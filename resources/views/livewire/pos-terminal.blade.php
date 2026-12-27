@@ -24,6 +24,7 @@
     x-on:keydown.window="handleKey($event)"
     :data-active-tab="activeTab"
     class="pos-container">
+    <h1 style="position:absolute;margin:0"><x-screen-reader-text>Point of sale</x-screen-reader-text></h1>
 
     <style>
         /* ── POS Layout & Surface Helpers ── */

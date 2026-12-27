@@ -17,9 +17,12 @@ use App\Livewire\PosTerminal;
 use App\Livewire\ShiftManagement;
 use App\Livewire\RegisterStore;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
 
 // ─── Guest Routes (Breeze auth) ───
 require __DIR__.'/auth.php';
+
+Route::get('/', [AuthenticatedSessionController::class, 'home'])->name('dashboard');
 
 Route::get('/register-store', RegisterStore::class)->middleware('guest')->name('register-store');
 
@@ -62,16 +65,6 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [App\Http\Controllers\ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Root redirect: superadmins → superadmin dashboard, admins → admin dashboard, cashiers → shift management
-    Route::get('/', function () {
-        $user = auth()->user();
-        if ($user->role === 'superadmin') {
-            return redirect()->route('superadmin.dashboard');
-        }
-        return $user->isAdmin()
-            ? redirect()->route('admin.dashboard')
-            : redirect()->route('shift.index');
-    })->name('dashboard');
 });
 
 // Guest-accessible digital receipt preview route

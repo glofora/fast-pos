@@ -1,4 +1,5 @@
 <div>
+    <h1 style="position:absolute;margin:0"><x-screen-reader-text>Inventory</x-screen-reader-text></h1>
     @if(session('success'))
     <div class="alert alert-success">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>

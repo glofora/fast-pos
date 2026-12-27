@@ -1,4 +1,5 @@
 <x-guest-layout>
+    <h1 class="mb-4 font-semibold text-xl">Create an account</h1>
     <form method="POST" action="{{ route('register') }}">
         @csrf
 

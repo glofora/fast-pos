@@ -6,7 +6,7 @@
                 <path d="M7 20h10M9 16v4M15 16v4"/>
             </svg>
         </span>
-        <span class="logo">FastPOS</span>
+        <h1 class="logo">FastPOS<x-screen-reader-text> — Register your store</x-screen-reader-text></h1>
     </div>
     <div class="tagline">Register a new store tenancy</div>
 

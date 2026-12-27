@@ -333,6 +333,7 @@
     </style>
 </head>
 <body>
+    <h1 style="position:absolute;margin:0"><x-screen-reader-text>Receipt {{ $sale->receipt_number }}</x-screen-reader-text></h1>
 
 <div class="wrapper">
     <div class="receipt-card" id="receipt-container">

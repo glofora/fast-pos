@@ -1,4 +1,5 @@
 <div>
+    <h1 style="position:absolute;margin:0"><x-screen-reader-text>Store management</x-screen-reader-text></h1>
     <x-slot name="title">Super Admin — Manage Stores</x-slot>
 
     {{-- Platform Metrics --}}

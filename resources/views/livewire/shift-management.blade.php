@@ -1,4 +1,5 @@
 <div class="shift-container" style="max-width: 720px; margin: 0 auto; padding: 8px 0; display: flex; flex-direction: column; gap: 16px;">
+    <h1 style="position:absolute;margin:0"><x-screen-reader-text>Shift management</x-screen-reader-text></h1>
 
     @if(session('success') || session('error') || session('warning'))
         <div>

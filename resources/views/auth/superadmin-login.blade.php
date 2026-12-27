@@ -169,23 +169,6 @@
             transition: color 140ms var(--ease-out);
         }
         .return-link:hover { color: var(--color-text); }
-        .demo-badge {
-            margin-top: 20px;
-            padding: 12px 14px;
-            background: var(--color-bg-deep);
-            border: 1px solid var(--color-border);
-            border-radius: 10px;
-            font-size: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--color-muted);
-        }
-        .demo-badge span.cred-mono {
-            font-family: var(--font-mono);
-            color: var(--color-text-secondary);
-            font-size: 11px;
-        }
     </style>
 </head>
 <body>
@@ -198,7 +181,7 @@
                         <path d="M7 20h10M9 16v4M15 16v4"/>
                     </svg>
                 </span>
-                <span class="logo">FastPOS</span>
+                <h1 class="logo">FastPOS<x-screen-reader-text> — Super admin sign in</x-screen-reader-text></h1>
             </div>
             <span class="portal-badge">Platform admin</span>
         </div>
@@ -244,11 +227,6 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
             <span>Return to store sign in</span>
         </a>
-
-        <div class="demo-badge">
-            <span>Default account</span>
-            <span class="cred-mono">superadmin@pos.test / password</span>
-        </div>
     </div>
 </body>
 </html>

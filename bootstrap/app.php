@@ -10,6 +10,10 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        then: function () {
+            // Public discovery and JSON-RPC do not use browser sessions.
+            require base_path('routes/discovery.php');
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectGuestsTo(fn (Request $request) => $request->is('superadmin*') ? route('superadmin.login') : route('login'));

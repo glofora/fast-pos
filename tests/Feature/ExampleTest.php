@@ -2,18 +2,22 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Models\User;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
+    public function test_guests_can_sign_in_at_the_root(): void
     {
         $response = $this->get('/');
 
-        $response->assertStatus(302);
+        $response->assertOk()->assertSee('Sign in to your store register')->assertSessionHas('login_captcha');
+    }
+
+    public function test_signed_in_users_still_reach_their_dashboard(): void
+    {
+        foreach (['admin' => '/admin', 'superadmin' => '/superadmin', 'cashier' => '/shift'] as $role => $path) {
+            $this->actingAs(new User(['role' => $role]))->get('/')->assertRedirect($path);
+        }
     }
 }

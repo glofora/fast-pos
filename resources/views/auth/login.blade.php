@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FastPOS — Sign in</title>
+    <title>FastPOS — Retail point of sale | Sign in</title>
+    <x-public-info :canonical="url('/')" :description="App\Support\FastPosInfo::DESCRIPTION" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -142,33 +143,22 @@
         }
         .register-row a:hover { text-decoration: underline; }
 
-        .credentials {
-            background: var(--color-bg-deep);
-            border: 1px solid var(--color-border);
-            border-radius: 10px;
-            padding: 12px 14px;
-            margin-top: 20px;
+        .public-links {
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px solid var(--color-border);
             font-size: 12px;
+            text-align: center;
         }
-        .credentials h4 {
-            color: var(--color-muted);
-            font-size: 12px;
-            font-weight: 500;
-            margin-bottom: 8px;
-        }
-        .credentials .role {
+        .public-links nav {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 6px 0;
-            border-bottom: 1px solid var(--color-border);
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            margin-bottom: 10px;
         }
-        .credentials .role:last-child { border-bottom: none; padding-bottom: 0; }
-        .credentials .cred-mono {
-            font-family: var(--font-mono);
-            color: var(--color-text-secondary);
-            font-size: 11px;
-        }
+        .public-links a { color: var(--color-text-secondary); text-decoration: none; }
+        .public-links a:hover, .public-links a:focus-visible { color: var(--color-accent-text); text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -180,7 +170,7 @@
                     <path d="M7 20h10M9 16v4M15 16v4"/>
                 </svg>
             </span>
-            <span class="logo">FastPOS</span>
+            <h1 class="logo">FastPOS<x-screen-reader-text> — Sign in</x-screen-reader-text></h1>
         </div>
         <div class="tagline">Sign in to your store register</div>
 
@@ -213,17 +203,7 @@
             <a href="/register-store">Register your store</a>
         </div>
 
-        <div class="credentials">
-            <h4>Demo accounts</h4>
-            <div class="role">
-                <span style="color: var(--color-text); font-weight: 500;">Admin</span>
-                <span class="cred-mono">admin@pos.test / password</span>
-            </div>
-            <div class="role">
-                <span style="color: var(--color-accent-text); font-weight: 500;">Cashier</span>
-                <span class="cred-mono">cashier@pos.test / password</span>
-            </div>
-        </div>
+        <x-public-links />
     </div>
 </body>
 </html>

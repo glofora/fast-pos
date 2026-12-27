@@ -1,0 +1,59 @@
+<?php
+
+namespace Tests\Feature;
+
+use Tests\TestCase;
+
+class PublicDiscoveryTest extends TestCase
+{
+    public function test_sitemap_only_lists_public_pages_with_headings_and_metadata(): void
+    {
+        $this->get('/robots.txt')->assertOk()->assertSee('Sitemap: '.url('/sitemap.xml'))
+            ->assertSee('Content-Signal: search=yes, ai-train=no')->assertSee('Disallow: /receipt/');
+        $xml = simplexml_load_string($this->get('/sitemap.xml')->assertOk()->getContent());
+        $locations = array_map('strval', $xml->xpath('//*[local-name()="loc"]'));
+        $this->assertSame([url('/'), url('/register-store'), url('/pricing')], $locations);
+        foreach ($locations as $url) {
+            $html = $this->get($url)->assertOk()->assertSee('name="description"', false)
+                ->assertSee('rel="canonical"', false)->assertSee('navigator.modelContext.registerTool', false)
+                ->getContent();
+            $this->assertSame(1, preg_match_all('/<h1\b/i', $html));
+            preg_match('~<script type="application/ld\+json">(.*?)</script>~s', $html, $match);
+            $graph = json_decode($match[1], true, flags: JSON_THROW_ON_ERROR)['@graph'];
+            $this->assertSame(['Organization', 'WebSite', 'WebApplication'], array_column($graph, '@type'));
+            $this->assertNotEmpty($graph[0]['sameAs']);
+        }
+    }
+
+    public function test_public_information_has_no_login_secrets(): void
+    {
+        $this->get('/')->assertHeader('Link')->assertSee('mailto:info@glofora.com')
+            ->assertSee('Terms')->assertSee('Pricing')->assertDontSee('admin@pos.test');
+        $this->get('/login')->assertDontSee('View FastPOS source on GitHub');
+        $this->get('/pricing')->assertSee('$49')->assertSee('Free');
+        $markdown = $this->get('/', ['Accept' => 'text/markdown'])->assertOk()
+            ->assertHeader('Content-Type', 'text/markdown; charset=utf-8')
+            ->assertDontSee('_token')->assertDontSee('<form', false)->assertSee('# FastPOS');
+        $this->assertSame($markdown->getContent(), $this->get('/llms.txt')->assertOk()->getContent());
+        $this->get('/', ['Accept' => 'text/html, text/markdown;q=0.5'])->assertSee('<form', false);
+    }
+
+    public function test_anonymous_mcp_only_returns_public_information(): void
+    {
+        $card = $this->getJson('/.well-known/mcp/server-card.json')->assertOk()
+            ->assertJsonPath('transport.endpoint', url('/mcp'))->assertJsonCount(1, 'tools')->json();
+        $rpc = ['jsonrpc' => '2.0', 'id' => 1];
+        $this->postJson('/mcp', $rpc + ['method' => 'initialize', 'params' => ['protocolVersion' => '2025-06-18']])
+            ->assertOk()->assertJsonPath('result.protocolVersion', '2025-06-18');
+        $this->postJson('/mcp', ['jsonrpc' => '2.0', 'method' => 'notifications/initialized'])->assertStatus(202);
+        $this->postJson('/mcp', $rpc + ['method' => 'tools/list'])->assertJsonPath('result.tools', $card['tools']);
+        $call = $rpc + ['method' => 'tools/call'];
+        $params = ['name' => $card['tools'][0]['name']];
+        $this->postJson('/mcp', $call + ['params' => $params + ['arguments' => (object) []]])
+            ->assertOk()->assertJsonPath('result.content.0.text', $this->get('/llms.txt')->getContent());
+        $this->postJson('/mcp', $call + ['params' => ['name' => 'get_sales']])->assertJsonPath('error.code', -32602);
+        $this->postJson('/mcp', $call + ['params' => $params + ['arguments' => ['store' => 1]]])
+            ->assertJsonPath('error.code', -32602);
+        $this->postJson('/mcp', $rpc + ['method' => 'ping'], ['Origin' => 'https://unrelated.example'])->assertForbidden();
+    }
+}
